@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Ride | DriveWave</title>
+    <link rel="stylesheet" href="../user/booking.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lexend:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="booking-page">
+    <div class="container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h2>Secure Your <span>Drive</span></h2>
+                <p>Fill in your details to send a booking request to our team.</p>
+            </div>
+
+            <form id="bookingForm" class="modern-form">
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactInfo">Email or Phone</label>
+                        <input type="text" id="contactInfo" placeholder="hello@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">Pick-up Date</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">Return Date</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Special Instructions (Optional)</label>
+                    <textarea id="description" rows="3" placeholder="Tell us about any specific requirements..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-book">Send Booking Request</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script src="../user/booking.js"></script>
+
+</body>
+</html>

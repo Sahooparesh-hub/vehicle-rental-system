@@ -1,0 +1,130 @@
+/* Core Variables */
+:root {
+    --grass-green: #4CAF50;
+    --light-pink: #FFD1DC;
+    --deep-green: #2E7D32;
+    --soft-gray: #f4f7f6;
+    --white: #ffffff;
+    --text-main: #333333;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-pink); /* Background highlight */
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.booking-page {
+    width: 100%;
+    padding: 40px 20px;
+}
+
+.booking-card {
+    background: var(--white);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-top: 8px solid var(--grass-green); /* Visual anchor */
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-header h2 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.booking-header h2 span {
+    color: var(--grass-green);
+}
+
+.booking-header p {
+    color: #666;
+    margin-top: 8px;
+}
+
+/* Form Styling */
+.modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--deep-green);
+}
+
+input, textarea {
+    padding: 12px 16px;
+    border: 2px solid var(--soft-gray);
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--grass-green);
+    background-color: #f0fdf0; /* Subtle green glow */
+}
+
+/* Button Styling */
+.btn-book {
+    background-color: var(--grass-green);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 10px 20px rgba(76, 175, 80, 0.2);
+}
+
+.btn-book:hover {
+    background-color: var(--deep-green);
+    transform: translateY(-2px);
+}
+
+.btn-book:active {
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .booking-card {
+        padding: 25px;
+    }
+}

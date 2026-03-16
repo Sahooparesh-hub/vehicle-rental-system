@@ -1,0 +1,152 @@
+/* Industrial Booking Terminal Theme */
+:root {
+    --grass-green: #2d6a4f;
+    --light-pink: #ff4d6d;
+    --industrial-dark: #0b0d0c;
+    --card-bg: #161a1d;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-light: #e9ecef;
+    --mono-font: 'JetBrains Mono', monospace;
+}
+
+body {
+    background-color: var(--industrial-dark);
+    color: var(--text-light);
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    padding: 40px 5%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Section Header */
+h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+    border-left: 6px solid var(--grass-green);
+    padding-left: 20px;
+    color: var(--text-light);
+}
+
+/* Table Container & Styling */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px; /* Creates the "Box" look for each row */
+    margin-top: 20px;
+}
+
+/* Header Styling */
+thead th {
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--grass-green);
+    padding: 10px 25px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Body Row Styling - The "Industrial Box" */
+tbody tr {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+tbody tr:hover {
+    transform: scale(1.01);
+    background: #1f2427;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Adding the Industrial Side-Bar to each row */
+tbody tr td:first-child {
+    border-left: 4px solid var(--grass-green);
+    border-radius: 8px 0 0 8px;
+}
+
+tbody tr td:last-child {
+    border-radius: 0 8px 8px 0;
+    text-align: right;
+    font-family: var(--mono-font);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Individual Cell Padding */
+td {
+    padding: 20px 25px;
+    font-size: 0.95rem;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Specific Column Colors */
+td:nth-child(1) { /* User Column */
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+td:nth-child(2) { /* Vehicle Column */
+    color: #adb5bd;
+}
+
+/* Status Logic Coloration */
+/* Note: Since status text is dynamic, we use the last-child selector */
+td:last-child {
+    color: var(--light-pink);
+    letter-spacing: 1px;
+}
+
+/* Scrollbar for large industrial lists */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--industrial-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--grass-green);
+    border-radius: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    
+    thead {
+        display: none; /* Hide headers on mobile for cleaner stack */
+    }
+
+    tbody tr {
+        margin-bottom: 20px;
+        padding: 10px;
+    }
+
+    td {
+        border: none;
+        padding: 10px 15px;
+        text-align: left !important;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        color: var(--grass-green);
+        font-size: 0.7rem;
+        margin-bottom: 5px;
+    }
+}

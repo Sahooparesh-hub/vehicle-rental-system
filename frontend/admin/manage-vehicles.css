@@ -1,0 +1,150 @@
+/* Industrial Palette Variables */
+:root {
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-main: #e9ecef;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 40px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header & Terminal Styling */
+.terminal-header h2 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--p-green);
+    padding-left: 15px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    background: var(--panel-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* Button Styling */
+button {
+    padding: 12px 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-btn {
+    background: var(--a-pink);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+}
+
+.refresh-btn {
+    background: transparent;
+    color: var(--p-green);
+    border: 1px solid var(--p-green);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+/* The Grid System */
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* Industrial Vehicle Card */
+.vehicle-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.vehicle-card:hover {
+    border-color: var(--p-green);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    transform: scale(1.02);
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+    background: #000;
+    margin-bottom: 15px;
+}
+
+/* Typography inside cards */
+.vehicle-card h3 {
+    padding: 0 20px;
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--p-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.vehicle-card p {
+    padding: 0 20px;
+    margin: 5px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* The Price (Light Pink Highlight) */
+.vehicle-card p:last-of-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--a-pink);
+    margin-top: 10px;
+}
+
+/* "Active Fleet" Label Badge */
+.vehicle-card::after {
+    content: "INVENTORY_ID";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(45, 106, 79, 0.9);
+    font-size: 0.6rem;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-weight: 800;
+    color: white;
+}

@@ -1,0 +1,136 @@
+/* Industrial Fleet Catalog Theme */
+:root {
+    --grass-green: #2d6a4f;
+    --light-pink: #ff4d6d;
+    --industrial-dark: #0b0d0c;
+    --card-bg: #161a1d;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-light: #e9ecef;
+}
+
+body {
+    background-color: var(--industrial-dark);
+    color: var(--text-light);
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    padding: 40px 5%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Section Header */
+h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+    border-left: 6px solid var(--grass-green);
+    padding-left: 20px;
+    color: var(--text-light);
+}
+
+/* The Grid Layout */
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Vehicle Card - Industrial Module */
+.vehicle-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--grass-green);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Top Accent Line */
+.vehicle-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--grass-green);
+    opacity: 0.5;
+}
+
+/* Image Handling */
+.vehicle-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background: #000; /* Backdrop for transparent images */
+    border: 1px solid var(--border-subtle);
+}
+
+/* Typography within Card */
+.vehicle-card h3 {
+    font-size: 1.3rem;
+    margin: 0 0 10px 0;
+    color: var(--grass-green);
+    font-weight: 700;
+}
+
+.vehicle-card p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #adb5bd;
+}
+
+/* Price Styling - Using Light Pink */
+.vehicle-card p:nth-of-type(2) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--light-pink);
+    margin-top: 10px;
+}
+
+/* Industrial Action Button */
+.vehicle-card button {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid var(--grass-green);
+    color: var(--grass-green);
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.8rem;
+}
+
+.vehicle-card button:hover {
+    background: var(--light-pink);
+    border-color: var(--light-pink);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 600px) {
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+}

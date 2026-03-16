@@ -1,0 +1,147 @@
+/* Industrial Palette & Typography */
+:root {
+    --p-green: #2d6a4f;
+    --a-pink: #ff4d6d;
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --input-fill: #000000;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-main: #e9ecef;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--panel-bg);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+/* Industrial Header with Accent */
+h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: var(--text-main);
+    border-left: 5px solid var(--p-green);
+    padding-left: 15px;
+}
+
+/* Form Layout - Grid for technical density */
+#vehicleForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two column layout */
+    gap: 20px;
+}
+
+/* Make full-width elements span both columns */
+#vehicleForm input[type="file"],
+#vehicleForm button {
+    grid-column: span 2;
+}
+
+/* Input Styling */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 14px;
+    background: var(--input-fill);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--p-green); /* "Terminal" green text */
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--a-pink);
+    box-shadow: 0 0 10px rgba(255, 77, 109, 0.15);
+}
+
+/* Specialized File Upload Styling */
+input[type="file"] {
+    background: rgba(45, 106, 79, 0.05);
+    border: 2px dashed var(--p-green);
+    padding: 20px;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+input[type="file"]::-webkit-file-upload-button {
+    background: var(--p-green);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: white;
+    font-weight: 600;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    background: var(--a-pink);
+}
+
+/* Submit Button - The "Execute" Action */
+button[type="submit"] {
+    background: var(--p-green);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background: var(--a-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+}
+
+/* Responsive Fix */
+@media (max-width: 600px) {
+    #vehicleForm {
+        grid-template-columns: 1fr;
+    }
+    #vehicleForm input[type="file"],
+    #vehicleForm button {
+        grid-column: span 1;
+    }
+}
+
+/* Security Note */
+.container::after {
+    content: "FLEET INVENTORY SYSTEM v2.6 - LOGGED ENTRY";
+    display: block;
+    text-align: center;
+    font-size: 0.65rem;
+    color: #444;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}

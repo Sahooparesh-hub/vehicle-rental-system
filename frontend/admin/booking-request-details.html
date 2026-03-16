@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin View | DriveWave Booking</title>
+
+<link rel="stylesheet" href="../admin/booking-request-details.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lexend:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="admin-header">
+<div class="container nav-flex">
+
+<div class="logo">
+Drive<span>Wave</span> <small>Admin</small>
+</div>
+
+<nav>
+<a href="#" class="active">Requests</a>
+<a href="#">Fleet</a>
+<a href="#">Users</a>
+</nav>
+
+</div>
+</header>
+
+<main class="container admin-main">
+
+<div class="breadcrumb">
+<a href="dashboard.html">Dashboard</a> /
+<a href="booking-requests.html">Bookings</a> /
+<span>Request Details</span>
+</div>
+
+<section class="request-card">
+
+<div class="card-header">
+
+<div>
+<h1>Request Details</h1>
+<p id="submittedDate"></p>
+</div>
+
+<span class="status-badge pending">Pending</span>
+
+</div>
+
+
+<div class="details-section">
+
+<div class="info-grid">
+
+<div class="info-block">
+<label>Customer Name</label>
+<h3 id="customerName"></h3>
+</div>
+
+<div class="info-block">
+<label>Contact Info</label>
+<h3 id="customerEmail"></h3>
+</div>
+
+<div class="info-block">
+<label>Pickup Date</label>
+<h3 id="pickupDate"></h3>
+</div>
+
+<div class="info-block">
+<label>Return Date</label>
+<h3 id="returnDate"></h3>
+</div>
+
+</div>
+
+
+<div class="info-block full-width">
+
+<label>User Description & Notes</label>
+
+<div class="notes-box" id="notesBox"></div>
+
+</div>
+
+</div>
+
+
+<!-- Place this just above the action buttons -->
+<div id="statusMessage" class="status-message"></div>
+
+<div class="action-footer">
+  <button class="btn-reject">Reject Request</button>
+  <button class="btn-approve">Approve Booking</button>
+</div>
+
+</section>
+
+</main>
+
+<script src="../admin/booking-request-details.js"></script>
+
+</body>
+</html>

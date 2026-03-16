@@ -1,0 +1,162 @@
+/* Industrial Specification Theme */
+:root {
+    --grass-green: #2d6a4f;
+    --light-pink: #ff4d6d;
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --text-main: #e9ecef;
+    --text-dim: #adb5bd;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main Layout Container */
+.container {
+    width: 90%;
+    max-width: 900px;
+    background: var(--panel-bg);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Image left, Details right */
+    gap: 40px;
+    position: relative;
+}
+
+/* Header - Spans both columns */
+h2 {
+    grid-column: span 2;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: var(--grass-green);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    border-bottom: 2px solid var(--grass-green);
+    padding-bottom: 15px;
+}
+
+/* Vehicle Image Styling */
+#vehicleImage {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: #000;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+/* Data Points Styling */
+p {
+    margin: 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--grass-green);
+    border-radius: 0 8px 8px 0;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+p:hover {
+    background: rgba(45, 106, 79, 0.1);
+}
+
+/* Identifying the Attribute Labels */
+p::before {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#brand::before { content: "Manufacturer"; }
+#type::before { content: "Classification"; }
+#fuel::before { content: "Energy Source"; }
+#passengers::before { content: "Capacity"; }
+
+/* Price Styling - The Pink Highlight */
+#price {
+    grid-column: span 1;
+    border-left-color: var(--light-pink);
+    background: rgba(255, 77, 109, 0.05);
+    color: var(--light-pink);
+    font-size: 1.4rem;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 10px;
+}
+
+#price::before {
+    content: "Rental Rate";
+    color: var(--light-pink);
+}
+
+/* Industrial "Technical" Badge */
+.container::after {
+    content: "TECH_SPEC_V.01";
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    opacity: 0.4;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 30px;
+    }
+    h2 { grid-column: span 1; font-size: 1.8rem; }
+}
+
+/* Button Styling */
+.btn-book-now {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--grass-green);
+    color: white;
+    text-decoration: none;
+    padding: 18px 30px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+}
+
+.btn-book-now:hover {
+    background-color: var(--deep-green);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(76, 175, 80, 0.4);
+}
+
+.btn-book-now svg {
+    transition: transform 0.3s ease;
+}
+
+.btn-book-now:hover svg {
+    transform: translateX(5px);
+}

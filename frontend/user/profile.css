@@ -1,0 +1,166 @@
+/* Industrial Profile Palette */
+:root {
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Light Pink */
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-main: #e9ecef;
+    --text-muted: #adb5bd;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.profile-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--panel-bg);
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+
+/* Sidebar Styling */
+.profile-sidebar {
+    background: rgba(45, 106, 79, 0.05);
+    padding: 50px 30px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-wrapper {
+    width: 100px;
+    height: 100px;
+    background: var(--p-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(45, 106, 79, 0.4);
+}
+
+.status-badge {
+    background: rgba(45, 106, 79, 0.2);
+    color: var(--p-green);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.action-links {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Button Styling */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.edit-btn {
+    background: transparent;
+    border: 1px solid var(--p-green);
+    color: var(--p-green);
+}
+
+.edit-btn:hover { background: var(--p-green); color: white; }
+
+.logout-btn {
+    background: transparent;
+    color: var(--a-pink);
+    border: 1px solid var(--a-pink);
+}
+
+.logout-btn:hover { background: var(--a-pink); color: white; }
+
+/* Main Content Area */
+.profile-content {
+    padding: 50px;
+}
+
+.content-header h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--p-green);
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; color: var(--a-pink); font-size: 0.85rem; }
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.info-item label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.info-item .value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.03);
+    padding: 12px;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--border);
+}
+
+.green-text { color: var(--p-green); }
+
+.industrial-footer {
+    margin-top: 50px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    font-style: italic;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .profile-container { grid-template-columns: 1fr; }
+    .profile-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    .info-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | SwiftRide</title>
+    
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="avatar-wrapper">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h2 id="userName">Loading...</h2>
+            <span class="status-badge">Verified Account</span>
+            
+            <div class="action-links">
+                <button onclick="editProfile()" class="edit-btn">
+                    <i class="fas fa-pen-to-square"></i> Edit Profile
+                </button>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-power-off"></i> Terminal Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="profile-content">
+            <div class="content-header">
+                <h3><i class="fas fa-id-card"></i> User Credentials</h3>
+                <p>System User ID: <span class="mono">UID-2026-X99</span></p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Primary Email</label>
+                    <div class="value" id="userEmail">Loading...</div>
+                </div>
+                
+                <div class="info-item">
+                    <label>Contact Number</label>
+                    <div class="value" id="userPhone">Loading...</div>
+                </div>
+
+                <div class="info-item">
+                    <label>Account Created</label>
+                    <div class="value">March 2026</div>
+                </div>
+
+                <div class="info-item">
+                    <label>Security Status</label>
+                    <div class="value green-text">2FA Active</div>
+                </div>
+            </div>
+
+            <div class="industrial-footer">
+                <i class="fas fa-info-circle"></i> This account is encrypted with AES-256 Protocol.
+            </div>
+        </main>
+    </div>
+
+    <script src="../user/profile.js"></script>
+</body>
+</html>

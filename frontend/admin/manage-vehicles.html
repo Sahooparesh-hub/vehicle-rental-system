@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Vehicles | Admin Control</title>
+    
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="manage-vehicles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="terminal-header">
+            <h2>Fleet Management Terminal</h2>
+            <div class="toolbar">
+                <button class="add-btn" onclick="openAddVehicle()">
+                    <i class="fas fa-plus"></i> Add New Vehicle
+                </button>
+                <button class="refresh-btn" onclick="loadVehicles()">
+                    <i class="fas fa-sync-alt"></i> Sync Data
+                </button>
+            </div>
+        </header>
+
+        <div id="vehicleGrid" class="vehicle-grid">
+            </div>
+    </div>
+
+    <script src="../admin/manage-vehicles.js"></script>
+</body>
+</html>
