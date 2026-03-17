@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Config | SR-Admin</title>
+    
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="../admin/settings.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="settings-container">
+        <header class="settings-header">
+            <h1>System Configuration</h1>
+            <p>Master Control Terminal: <span class="mono">v2.0.4-STABLE</span></p>
+        </header>
+
+        <div class="settings-grid">
+            <section class="settings-card">
+                <h3><i class="fas fa-sliders"></i> Operational Parameters</h3>
+                <div class="input-group">
+                    <label>Base Rental Multiplier</label>
+                    <input type="number" value="1.2" step="0.1" class="mono">
+                </div>
+                <div class="input-group">
+                    <label>Security Deposit (₹)</label>
+                    <input type="number" value="5000" class="mono">
+                </div>
+                <div class="input-group">
+                    <label>System Currency</label>
+                    <select>
+                        <option>INR (₹)</option>
+                        <option>USD ($)</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="settings-card">
+                <h3><i class="fas fa-code-branch"></i> API Gateways</h3>
+                <div class="input-group">
+                    <label>Payment Gateway Key</label>
+                    <div class="secret-input">
+                        <input type="password" value="sk_test_51MzX..." readonly>
+                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Map Engine Status</label>
+                    <div class="status-indicator">
+                        <span class="status-dot green"></span> Connected
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-card danger-zone">
+                <h3><i class="fas fa-radiation"></i> Critical Override</h3>
+                <div class="toggle-group">
+                    <div>
+                        <label>Maintenance Mode</label>
+                        <p>Disable all user bookings and API access.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <button class="btn-reset">Factory System Reset</button>
+            </section>
+        </div>
+
+        <footer class="settings-footer">
+            <button class="btn-cancel">Discard Changes</button>
+            <button class="btn-save">Commit to Mainframe</button>
+        </footer>
+    </div>
+
+</body>
+</html>

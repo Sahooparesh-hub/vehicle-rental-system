@@ -127,6 +127,7 @@ exports.getBookingById = async (req, res) => {
 
 /* Update Booking Status */
 
+
 exports.updateBooking = async (req, res) => {
   try {
 
@@ -139,46 +140,57 @@ exports.updateBooking = async (req, res) => {
     }
 
     booking.status = status;
-
     await booking.save();
 
-    /* If rejected, free vehicle */
+    const vehicle = await Vehicle.findById(booking.vehicle);
 
-    if (status === "rejected") {
-
-      const vehicle = await Vehicle.findById(booking.vehicle);
-
+    // 🔥 Smart vehicle handling
+    if (status === "rejected" || status === "returned") {
       vehicle.status = "available";
-
-      await vehicle.save();
     }
+
+    if (status === "active") {
+      vehicle.status = "reserved";
+    }
+
+    await vehicle.save();
 
     res.json(booking);
 
   } catch (error) {
-
     res.status(500).json({ message: error.message });
-
   }
 };
 
 
 /* Delete Booking */
 
-exports.deleteBooking = async (req, res) => {
 
+exports.deleteBooking = async (req, res) => {
   try {
 
+    const booking = await Booking.findById(req.params.id);
+
+    if (!booking) {
+      return res.status(404).json({ message: "Booking not found" });
+    }
+
+    // 🔥 Restore vehicle availability BEFORE deleting
+    const vehicle = await Vehicle.findById(booking.vehicle);
+
+    if (vehicle) {
+      vehicle.status = "available";
+      await vehicle.save();
+    }
+
+    // 🔥 Delete booking
     await Booking.findByIdAndDelete(req.params.id);
 
     res.json({ message: "Booking deleted successfully" });
 
   } catch (error) {
-
     res.status(500).json({ message: error.message });
-
   }
-
 };
 
 /* Booking History */

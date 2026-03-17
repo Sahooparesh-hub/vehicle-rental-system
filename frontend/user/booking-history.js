@@ -33,6 +33,13 @@ async function loadBookingHistory() {
         <p>Status: <span class="status ${booking.status}">${booking.status}</span></p>
       `;
 
+      // ✅ CLICK → OPEN DETAILS PAGE
+  box.style.cursor = "pointer";
+
+  box.addEventListener("click", () => {
+    window.location.href = `booking-details.html?id=${booking._id}`;
+  });
+
       bookingContainer.appendChild(box);
     });
 

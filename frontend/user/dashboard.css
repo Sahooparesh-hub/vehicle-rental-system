@@ -228,3 +228,221 @@ body {
     .main-area { margin-left: 80px; }
     .active-rental-card { flex-direction: column; text-align: center; }
 }
+
+/* --- Industrial Sidebar Toggle Logic --- */
+
+/* 1. Position the Arrow Button */
+.sidebar-arrow {
+    position: absolute;
+    right: -15px;
+    top: 30px;
+    width: 30px;
+    height: 30px;
+    background: var(--accent-pink);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+}
+
+/* 2. When Checkbox is CHECKED (Sidebar Collapsed) */
+#sidebar-toggle:checked ~ .sidebar {
+    width: 80px;
+}
+
+#sidebar-toggle:checked ~ .sidebar .logo,
+#sidebar-toggle:checked ~ .sidebar nav a span,
+#sidebar-toggle:checked ~ .sidebar-footer span {
+    display: none; /* Hide text in collapsed mode */
+}
+
+#sidebar-toggle:checked ~ .sidebar .sidebar-arrow {
+    transform: rotate(180deg); /* Arrow points right */
+    right: -15px;
+}
+
+#sidebar-toggle:checked ~ .main-area {
+    margin-left: 80px; /* Main area expands */
+}
+
+/* 3. Smooth Transitions */
+.sidebar {
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-area {
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 4. Icon Centering in Collapsed Mode */
+#sidebar-toggle:checked ~ .sidebar nav a {
+    text-align: center;
+    padding: 12px 0;
+}
+
+#sidebar-toggle:checked ~ .sidebar nav a i {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Responsive Overrides: Ensure it works on small screens */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -260px; /* Hide completely on mobile until toggled */
+    }
+    #sidebar-toggle:checked ~ .sidebar {
+        left: 0;
+        width: 260px;
+    }
+    #sidebar-toggle:checked ~ .main-area {
+        margin-left: 0;
+        filter: blur(2px); /* Industrial focus effect */
+    }
+}
+/* Active Rental Section Layout */
+/* Container: Stacked rows instead of a grid */
+.active-rental-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Individual Rectangular Card */
+.rental-card {
+    background: var(--panel-bg, #161a1d);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.rental-card:hover {
+    border-color: #2d6a4f;
+    background: rgba(255, 255, 255, 0.02);
+    transform: translateX(5px); /* Slide effect for rectangles */
+}
+
+/* 1. Vehicle Thumbnail (Left) */
+.vehicle-img {
+    width: 140px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #000;
+    flex-shrink: 0;
+}
+
+/* 2. Main Identity (Mid-Left) */
+.rental-card h3 {
+    width: 180px;
+    font-size: 1.2rem;
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* 3. Specs Info (Center - Hidden on small screens) */
+.rental-info-group {
+    display: flex;
+    flex-grow: 1;
+    gap: 30px;
+}
+
+.rental-card p {
+    font-size: 0.8rem;
+    margin: 0;
+    color: #adb5bd;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rental-card b {
+    color: #2d6a4f; /* Grass Green Label */
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+/* 4. Status & Action (Right) */
+.rental-status-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.status {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status.approved {
+    background: rgba(45, 106, 79, 0.1);
+    color: #2d6a4f;
+    border: 1px solid #2d6a4f;
+}
+
+.status.active {
+    background: rgba(255, 77, 109, 0.1);
+    color: #ff4d6d;
+    border: 1px solid #ff4d6d;
+}
+
+/* Action Button: Slimmer for the rectangle */
+.rental-card .action-btn {
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: 0.3s;
+}
+
+.rental-card .action-btn.green {
+    background: #2d6a4f;
+    color: #fff;
+}
+
+/* Responsive adjustment for Mobile */
+@media (max-width: 850px) {
+    .rental-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .rental-info-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .rental-status-group {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .vehicle-img {
+        width: 100%;
+        height: 180px;
+    }
+}

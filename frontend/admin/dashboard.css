@@ -97,3 +97,96 @@ body {
 }
 .s-btn.pink { background: var(--a-pink); border: none; }
 .s-btn:hover { background: rgba(255,255,255,0.1); }
+
+/* --- Industrial Sidebar Toggle Logic --- */
+
+/* 1. Transition Settings for Smooth Motion */
+.sidebar, .main-content, .sidebar-toggle, .sidebar nav a span, .logo {
+    transition: all 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+/* 2. The Arrow Button (Floating Handle) */
+.sidebar-toggle {
+    position: absolute;
+    right: -15px;
+    top: 35px;
+    width: 30px;
+    height: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--p-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.sidebar-toggle:hover {
+    color: var(--a-pink);
+    border-color: var(--a-pink);
+}
+
+/* 3. COLLAPSED STATE (When checkbox is checked) */
+#sidebar-ctrl:checked ~ .sidebar {
+    width: 80px;
+}
+
+/* Hide Text and Logo Details when collapsed */
+#sidebar-ctrl:checked ~ .sidebar .logo span,
+#sidebar-ctrl:checked ~ .sidebar nav a span {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#sidebar-ctrl:checked ~ .sidebar .logo {
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* 4. Adjust Main Content Area */
+#sidebar-ctrl:checked ~ .main-content {
+    margin-left: 80px;
+}
+
+/* 5. Flip the Arrow Icon */
+#sidebar-ctrl:checked ~ .sidebar .sidebar-toggle {
+    transform: rotate(180deg);
+}
+
+/* 6. Icon Centering for Nav in Mini-Mode */
+#sidebar-ctrl:checked ~ .sidebar nav a {
+    justify-content: center;
+    padding: 14px 0;
+}
+
+#sidebar-ctrl:checked ~ .sidebar nav a i {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Industrial Alert Glow for the Toggle when in Mini-Mode */
+#sidebar-ctrl:checked ~ .sidebar .sidebar-toggle {
+    border-color: var(--p-green);
+    box-shadow: 0 0 10px rgba(45, 106, 79, 0.3);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .sidebar { left: -250px; }
+    .main-content { margin-left: 0; }
+    
+    #sidebar-ctrl:checked ~ .sidebar {
+        left: 0;
+        width: 250px;
+    }
+    
+    #sidebar-ctrl:checked ~ .sidebar .logo span,
+    #sidebar-ctrl:checked ~ .sidebar nav a span {
+        opacity: 1;
+        visibility: visible;
+    }
+}

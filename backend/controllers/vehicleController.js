@@ -20,7 +20,8 @@ exports.addVehicle = async (req, res) => {
       return res.status(400).json({ message: "Required fields missing" });
     }
 
-    const image = req.file ? req.file.filename : null;
+    // ✅ FIX: store full path
+    const image = req.file ? `uploads/${req.file.filename}` : null;
 
     const vehicle = new Vehicle({
       name,
@@ -93,14 +94,17 @@ exports.getVehicleById = async (req, res) => {
 
 /* UPDATE VEHICLE */
 
+/* UPDATE VEHICLE */
+
 exports.updateVehicle = async (req, res) => {
 
   try {
 
     const updateData = { ...req.body };
 
+    // ✅ FIX: update image path correctly
     if (req.file) {
-      updateData.image = req.file.filename;
+      updateData.image = `uploads/${req.file.filename}`;
     }
 
     const vehicle = await Vehicle.findByIdAndUpdate(

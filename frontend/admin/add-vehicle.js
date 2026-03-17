@@ -1,46 +1,90 @@
-document
-.getElementById("vehicleForm")
-.addEventListener("submit", async function(e){
+const form = document.getElementById("vehicleForm");
 
-e.preventDefault();
+// 🔹 Message UI
+function showMessage(text, type = "success") {
+  let box = document.getElementById("messageBox");
 
-const formData = new FormData();
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "messageBox";
+    form.prepend(box);
+  }
 
-formData.append("brand",document.getElementById("brand").value);
-formData.append("name",document.getElementById("name").value);
-formData.append("type",document.getElementById("type").value);
-formData.append("fuelType",document.getElementById("fuelType").value);
-formData.append("passengers",document.getElementById("passengers").value);
-formData.append("pricePerDay",document.getElementById("pricePerDay").value);
-formData.append("image",document.getElementById("image").files[0]);
+  box.textContent = text;
+  box.className = `message-box message-${type}`;
+  box.style.display = "block";
 
-try{
-
-const res = await fetch("http://localhost:5000/api/vehicles",{
-method:"POST",
-body:formData
-});
-
-if(res.ok){
-
-alert("Vehicle Added Successfully");
-
-window.location.href="manage-vehicles.html";
-
-}else{
-
-const text = await res.text();
-console.error(text);
-
-alert("Server Error while adding vehicle");
-
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 3000);
 }
 
-}catch(err){
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
 
-console.error(err);
-alert("Connection error");
+  const submitBtn = form.querySelector("button");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Adding...";
 
-}
+  const imageFile = document.getElementById("image").files[0];
+
+  // 🔥 Basic validation
+  if (!imageFile) {
+    showMessage("Please select an image", "error");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Add Vehicle";
+    return;
+  }
+
+  const formData = new FormData();
+
+  formData.append("brand", document.getElementById("brand").value);
+  formData.append("name", document.getElementById("name").value);
+  formData.append("type", document.getElementById("type").value);
+  formData.append("fuelType", document.getElementById("fuelType").value);
+  formData.append("passengers", document.getElementById("passengers").value);
+  formData.append("pricePerDay", document.getElementById("pricePerDay").value);
+  formData.append("image", imageFile);
+
+  try {
+
+    const token = localStorage.getItem("adminToken"); // 🔥 if using auth
+
+    const res = await fetch("http://localhost:5000/api/vehicles", {
+      method: "POST",
+      headers: {
+        ...(token && { "Authorization": "Bearer " + token })
+      },
+      body: formData
+    });
+
+    if (res.ok) {
+
+      showMessage("Vehicle added successfully", "success");
+
+      setTimeout(() => {
+        window.location.href = "manage-vehicles.html";
+      }, 1500);
+
+    } else {
+
+      const data = await res.json().catch(() => null);
+
+      showMessage(
+        data?.message || "Server error while adding vehicle",
+        "error"
+      );
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+    showMessage("Connection error", "error");
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Add Vehicle";
+  }
 
 });

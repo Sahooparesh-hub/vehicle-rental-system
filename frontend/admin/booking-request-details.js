@@ -14,6 +14,14 @@ const rejectBtn = document.querySelector(".btn-reject");
 
 const statusMessageDiv = document.getElementById("statusMessage");
 
+// 🔹 Format status for UI
+function formatStatus(status) {
+  if (status === "active") return "Activated";
+  if (status === "returned") return "Returned";
+  return status;
+}
+
+// 🔹 Load booking details
 async function loadBookingDetails() {
   try {
     const res = await fetch(`http://localhost:5000/api/bookings/${bookingId}`);
@@ -24,16 +32,24 @@ async function loadBookingDetails() {
     pickupField.innerText = new Date(booking.pickupDate).toLocaleDateString();
     returnField.innerText = new Date(booking.returnDate).toLocaleDateString();
     notesField.innerText = booking.location || "No notes";
-    submittedDate.innerText = "Submitted on " + new Date(booking.createdAt).toLocaleDateString();
-    statusBadge.innerText = booking.status;
+    submittedDate.innerText =
+      "Submitted on " + new Date(booking.createdAt).toLocaleDateString();
 
+    statusBadge.innerText = formatStatus(booking.status);
     statusBadge.className = "status-badge " + booking.status;
+
+    // 🔴 Disable buttons if already processed
+    if (booking.status === "rejected" || booking.status === "active" || booking.status === "returned") {
+      approveBtn.style.display = "none";
+      rejectBtn.style.display = "none";
+    }
 
   } catch (error) {
     console.error("Error loading booking details:", error);
   }
 }
 
+// 🔹 Update status (approve/reject)
 async function updateStatus(status) {
   try {
     const res = await fetch(`http://localhost:5000/api/bookings/${bookingId}`, {
@@ -45,22 +61,26 @@ async function updateStatus(status) {
     const data = await res.json();
 
     if (res.ok) {
-      // Show success message inline
-      statusMessageDiv.innerText = `Booking ${status} successfully`;
-      statusMessageDiv.className = `status-message success`;
+
+      // ✅ Show message on page
+      statusMessageDiv.innerText = `Booking ${formatStatus(status)} successfully`;
+      statusMessageDiv.className = "status-message success";
       statusMessageDiv.style.display = "block";
 
-      // Update status badge immediately
-      statusBadge.innerText = status;
+      // ✅ Update badge instantly
+      statusBadge.innerText = formatStatus(status);
       statusBadge.className = "status-badge " + status;
 
-      // Optional: redirect to booking requests after 2 seconds
+      // 🔴 Hide buttons after action
+      approveBtn.style.display = "none";
+      rejectBtn.style.display = "none";
+
+      // 🔁 Redirect after delay
       setTimeout(() => {
         window.location.href = "booking-requests.html";
       }, 2000);
 
     } else {
-      // Show error message inline
       statusMessageDiv.innerText = data.message || "Failed to update booking";
       statusMessageDiv.className = "status-message error";
       statusMessageDiv.style.display = "block";
@@ -74,7 +94,9 @@ async function updateStatus(status) {
   }
 }
 
+// 🔹 Button events
 approveBtn.addEventListener("click", () => updateStatus("approved"));
 rejectBtn.addEventListener("click", () => updateStatus("rejected"));
 
+// 🔹 Initial load
 loadBookingDetails();

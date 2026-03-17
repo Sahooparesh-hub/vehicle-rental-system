@@ -11,7 +11,11 @@
 <body>
 
     <div class="admin-container">
+        <input type="checkbox" id="sidebar-ctrl" hidden>
         <aside class="sidebar">
+            <label for="sidebar-ctrl" class="sidebar-toggle">
+            <i class="fas fa-chevron-left"></i>
+        </label>
             <div class="logo">SR<span>Admin</span></div>
             <nav>
                 <a href="../admin/dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a>
@@ -90,7 +94,7 @@
                 <section class="admin-shortcuts">
                     <h3>Quick Operations</h3>
                     <div class="shortcuts-grid">
-                        <button class="s-btn pink"><i class="fas fa-user-check"></i> Verify Users</button>
+                        <button href = "../admin/users.html" class="s-btn pink"><i class="fas fa-user-check"></i> Verify Users</button>
                         <button class="s-btn"><i class="fas fa-tools"></i> Fleet Service</button>
                         <button class="s-btn"><i class="fas fa-download"></i> Daily Report</button>
                         <button class="s-btn"><i class="fas fa-envelope-open-text"></i> Support (2)</button>

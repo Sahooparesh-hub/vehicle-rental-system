@@ -1,19 +1,19 @@
-/* Core Variables */
+/* Industrial Terminal Theme */
 :root {
-    --grass-green: #4CAF50;
-    --light-pink: #FFD1DC;
-    --deep-green: #2E7D32;
-    --soft-gray: #f4f7f6;
-    --white: #ffffff;
-    --text-main: #333333;
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark: #0b0d0c;
+    --panel: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e9ecef;
+    --text-dim: #888;
 }
 
 body {
-    margin: 0;
-    padding: 0;
+    background-color: var(--dark);
+    color: var(--text);
     font-family: 'Inter', sans-serif;
-    background-color: var(--light-pink); /* Background highlight */
-    color: var(--text-main);
+    margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -22,40 +22,47 @@ body {
 
 .booking-page {
     width: 100%;
-    padding: 40px 20px;
+    padding: 20px;
 }
 
-.booking-card {
-    background: var(--white);
+.container {
     max-width: 600px;
     margin: 0 auto;
+}
+
+/* Card Styling */
+.booking-card {
+    background: var(--panel);
     padding: 40px;
-    border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    border-top: 8px solid var(--grass-green); /* Visual anchor */
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
 }
 
 .booking-header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 .booking-header h2 {
     font-family: 'Lexend', sans-serif;
     font-size: 2rem;
     margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -1px;
 }
 
 .booking-header h2 span {
-    color: var(--grass-green);
+    color: var(--a-pink);
 }
 
 .booking-header p {
-    color: #666;
-    margin-top: 8px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-top: 10px;
 }
 
-/* Form Styling */
+/* Form Layout */
 .modern-form {
     display: flex;
     flex-direction: column;
@@ -65,7 +72,7 @@ body {
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    gap: 20px;
 }
 
 .form-group {
@@ -74,52 +81,73 @@ body {
     gap: 8px;
 }
 
+/* Input Styling */
 label {
+    font-size: 0.75rem;
     font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--deep-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--p-green);
 }
 
 input, textarea {
-    padding: 12px 16px;
-    border: 2px solid var(--soft-gray);
-    border-radius: 12px;
-    font-size: 1rem;
-    outline: none;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
     transition: all 0.3s ease;
 }
 
 input:focus, textarea:focus {
-    border-color: var(--grass-green);
-    background-color: #f0fdf0; /* Subtle green glow */
+    outline: none;
+    border-color: var(--p-green);
+    background: rgba(45, 106, 79, 0.05);
+    box-shadow: 0 0 15px rgba(45, 106, 79, 0.1);
+}
+
+/* Special styling for Date Pickers */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+textarea {
+    resize: none;
 }
 
 /* Button Styling */
 .btn-book {
-    background-color: var(--grass-green);
+    background: var(--p-green);
     color: white;
-    padding: 16px;
     border: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
+    padding: 18px;
+    border-radius: 10px;
     font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     margin-top: 10px;
-    box-shadow: 0 10px 20px rgba(76, 175, 80, 0.2);
+    box-shadow: 0 10px 20px rgba(45, 106, 79, 0.2);
 }
 
 .btn-book:hover {
-    background-color: var(--deep-green);
+    background: #40916c;
     transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(45, 106, 79, 0.3);
 }
 
 .btn-book:active {
     transform: translateY(0);
 }
 
-/* Mobile Responsive */
-@media (max-width: 480px) {
+/* Mobile Responsiveness */
+@media (max-width: 500px) {
     .form-row {
         grid-template-columns: 1fr;
     }
@@ -127,4 +155,21 @@ input:focus, textarea:focus {
     .booking-card {
         padding: 25px;
     }
+}
+.message-box {
+  display: none;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.message-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.message-error {
+  background-color: #f8d7da;
+  color: #721c24;
 }

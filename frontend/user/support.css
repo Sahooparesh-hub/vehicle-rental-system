@@ -1,0 +1,34 @@
+:root {
+    --p-green: #2d6a4f;
+    --a-pink: #ff4d6d;
+    --dark: #0b0d0c;
+    --panel: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+body { background: var(--dark); color: #e9ecef; font-family: 'Inter', sans-serif; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+
+.support-container { width: 90%; max-width: 1100px; height: 80vh; display: flex; background: var(--panel); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.6); }
+
+/* Sidebar */
+.ticket-sidebar { width: 300px; border-right: 1px solid var(--border); padding: 25px; background: rgba(0,0,0,0.2); }
+.ticket-item { padding: 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 15px; cursor: pointer; }
+.ticket-item.active { border-color: var(--p-green); background: rgba(45, 106, 79, 0.05); }
+.t-id { font-family: 'JetBrains Mono'; color: var(--a-pink); font-weight: 700; display: block; }
+.new-ticket-btn { width: 100%; padding: 12px; background: var(--p-green); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 20px; }
+
+/* Chat Terminal */
+.chat-terminal { flex: 1; display: flex; flex-direction: column; }
+.chat-header { padding: 20px; border-bottom: 1px solid var(--border); }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--p-green); box-shadow: 0 0 10px var(--p-green); }
+.agent-info { display: flex; align-items: center; gap: 15px; }
+
+.chat-window { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.msg { padding: 12px 18px; border-radius: 8px; max-width: 70%; font-size: 0.95rem; }
+.msg.agent { background: #222; align-self: flex-start; border-left: 3px solid var(--p-green); }
+.msg.user { background: var(--p-green); align-self: flex-end; color: white; }
+.msg.system { font-family: 'JetBrains Mono'; font-size: 0.75rem; text-align: center; color: #555; align-self: center; }
+
+.chat-input-area { padding: 20px; border-top: 1px solid var(--border); display: flex; gap: 15px; }
+input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--border); padding: 15px; border-radius: 8px; color: white; outline: none; }
+.send-btn { background: var(--a-pink); color: white; border: none; width: 50px; border-radius: 8px; cursor: pointer; }

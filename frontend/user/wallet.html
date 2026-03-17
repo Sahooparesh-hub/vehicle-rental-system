@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Terminal | Drivewave Wallet</title>
+    
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="../user/wallet.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="wallet-container">
+        <section class="balance-module">
+            <div class="balance-card">
+                <label><i class="fas fa-shield-halved"></i> Available Liquidity</label>
+                <h1 id="walletBalance">₹0.00</h1>
+                <p class="mono">STATUS: ACCOUNT_ACTIVE</p>
+            </div>
+
+            <div class="wallet-actions">
+                <button class="add-funds-btn" onclick="openAddMoneyModal()">
+                    <i class="fas fa-plus-circle"></i> Recharge Terminal
+                </button>
+                <div class="secondary-actions">
+                    <button class="ghost-btn"><i class="fas fa-arrow-up-from-bracket"></i> Withdraw</button>
+                    <button class="ghost-btn"><i class="fas fa-file-invoice-dollar"></i> Tax Info</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ledger-module">
+            <div class="ledger-header">
+                <h3><i class="fas fa-list-ul"></i> Transaction Ledger</h3>
+                <div class="ledger-filter">
+                    <span>All Entries</span>
+                    <i class="fas fa-filter"></i>
+                </div>
+            </div>
+
+            <div id="transactionList" class="transaction-list">
+                <div class="transaction-item">
+                    <div class="t-info">
+                        <span class="t-icon credit"><i class="fas fa-plus"></i></span>
+                        <div>
+                            <h4>System Top-up</h4>
+                            <p>Via UPI Terminal • 14 Mar 2026</p>
+                        </div>
+                    </div>
+                    <div class="t-amount positive">+ ₹5,000.00</div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="t-info">
+                        <span class="t-icon debit"><i class="fas fa-car"></i></span>
+                        <div>
+                            <h4>Booking #SR-9920</h4>
+                            <p>Tesla Model 3 • 12 Mar 2026</p>
+                        </div>
+                    </div>
+                    <div class="t-amount negative">- ₹1,200.00</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../user/wallet.js"></script>
+</body>
+</html>

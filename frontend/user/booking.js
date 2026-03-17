@@ -3,11 +3,29 @@ const vehicleId = params.get("id");
 
 const token = localStorage.getItem("userToken");
 
-if (!token) {
-  alert("Please login first");
-  window.location.href = "login.html";
+// 🔹 Message UI function
+function showMessage(text, type = "success") {
+  const box = document.getElementById("messageBox");
+
+  box.textContent = text;
+  box.className = `message-box message-${type}`;
+  box.style.display = "block";
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 3000);
 }
 
+// 🔹 Auth check
+if (!token) {
+  showMessage("Please login first", "error");
+
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 1500);
+}
+
+// 🔹 Form submit
 document.getElementById("bookingForm").addEventListener("submit", async function (e) {
 
   e.preventDefault();
@@ -36,20 +54,22 @@ document.getElementById("bookingForm").addEventListener("submit", async function
 
     if (res.ok) {
 
-      alert("Booking request sent successfully");
+      showMessage("Booking request sent successfully", "success");
 
-      window.location.href = "dashboard.html";
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1500);
 
     } else {
 
-      alert(data.message || "Booking failed");
+      showMessage(data.message || "Booking failed", "error");
 
     }
 
   } catch (error) {
 
     console.error("Booking error:", error);
-    alert("Server connection error");
+    showMessage("Server connection error", "error");
 
   }
 

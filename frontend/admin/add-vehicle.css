@@ -145,3 +145,20 @@ button[type="submit"]:hover {
     margin-top: 25px;
     letter-spacing: 1px;
 }
+.message-box {
+  display: none;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.message-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.message-error {
+  background: #f8d7da;
+  color: #721c24;
+}

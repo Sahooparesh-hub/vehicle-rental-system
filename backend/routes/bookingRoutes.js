@@ -8,7 +8,8 @@ const {
   getBookings,
   updateBooking,
   getUserBookings,
-  getBookingById
+  getBookingById,
+  deleteBooking
 } = require("../controllers/bookingController");
 
 /* Create booking */
@@ -22,6 +23,9 @@ router.get("/bookings", getBookings);
 /* Get booking by ID */
 
 router.get("/bookings/:id", getBookingById);
+
+/* Delete booking */
+router.delete("/bookings/:id", deleteBooking);
 
 /* Update booking status */
 

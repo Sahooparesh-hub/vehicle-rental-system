@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Terminal | DriveWave</title>
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="../user/support.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="support-container">
+        <aside class="ticket-sidebar">
+            <h3>Active Tickets</h3>
+            <div class="ticket-list">
+                <div class="ticket-item active">
+                    <span class="t-id">#T-882</span>
+                    <p>Booking Cancellation Request</p>
+                    <small>Status: Processing</small>
+                </div>
+                <button class="new-ticket-btn">+ Create New Case</button>
+            </div>
+        </aside>
+
+        <main class="chat-terminal">
+            <header class="chat-header">
+                <div class="agent-info">
+                    <div class="status-dot green"></div>
+                    <div>
+                        <h4>System Support Agent</h4>
+                        <p>Latency: 24ms</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-window">
+                <div class="msg system">CONNECTED TO ENCRYPTED TERMINAL...</div>
+                <div class="msg agent">Hello! How can I assist you with your rental today?</div>
+                <div class="msg user">I need to extend my Tesla rental for 2 more hours.</div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" placeholder="Type your command or message...">
+                <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </main>
+    </div>
+    <script src="../user/support.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+/* Industrial Wallet Theme */
+:root {
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-main: #e9ecef;
+    --text-dim: #adb5bd;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 40px 5%;
+}
+
+.wallet-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Balance Module */
+.balance-module {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, var(--p-green), #1b4332);
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.balance-card::after {
+    content: "\f51e"; /* FontAwesome coin icon */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    font-size: 10rem;
+    opacity: 0.1;
+    color: white;
+}
+
+.balance-card label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.balance-card h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3rem;
+    margin: 15px 0;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; opacity: 0.7; }
+
+/* Wallet Actions */
+.wallet-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    padding: 15px;
+}
+
+.add-funds-btn {
+    background: var(--a-pink);
+    color: white;
+    border: none;
+    box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+}
+
+.add-funds-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.secondary-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ghost-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+}
+
+.ghost-btn:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-main);
+}
+
+/* Ledger / Transaction List */
+.ledger-module {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+}
+
+.ledger-header h3 { color: var(--p-green); margin: 0; }
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.transaction-item:hover {
+    border-color: var(--border);
+    background: rgba(255,255,255,0.04);
+}
+
+.t-info { display: flex; align-items: center; gap: 15px; }
+
+.t-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.t-icon.credit { background: rgba(45, 106, 79, 0.1); color: var(--p-green); }
+.t-icon.debit { background: rgba(255, 77, 109, 0.1); color: var(--a-pink); }
+
+.t-info h4 { margin: 0; font-size: 1rem; }
+.t-info p { margin: 3px 0 0; font-size: 0.75rem; color: var(--text-dim); }
+
+.t-amount { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.t-amount.positive { color: var(--p-green); }
+.t-amount.negative { color: var(--a-pink); }
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .balance-module { grid-template-columns: 1fr; }
+}
