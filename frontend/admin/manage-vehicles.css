@@ -134,17 +134,42 @@ button:hover {
     color: var(--a-pink);
     margin-top: 10px;
 }
+.delete-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
 
-/* "Active Fleet" Label Badge */
-.vehicle-card::after {
-    content: "INVENTORY_ID";
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(45, 106, 79, 0.9);
-    font-size: 0.6rem;
-    padding: 4px 8px;
-    border-radius: 3px;
-    font-weight: 800;
-    color: white;
+.delete-btn:hover {
+  background-color: #c82333;
+}
+.message-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  z-index: 1000;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.message-success {
+  background: #28a745;
+  color: white;
+}
+
+.message-error {
+  background: #dc3545;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

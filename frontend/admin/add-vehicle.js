@@ -60,11 +60,13 @@ form.addEventListener("submit", async function (e) {
 
     if (res.ok) {
 
-      showMessage("Vehicle added successfully", "success");
+  showMessage("Vehicle added successfully", "success");
 
-      setTimeout(() => {
-        window.location.href = "manage-vehicles.html";
-      }, 1500);
+  form.reset(); // optional clean form
+
+  setTimeout(() => {
+    window.location.href = "manage-vehicles.html";
+  }, 2000); // little more time to see message
 
     } else {
 

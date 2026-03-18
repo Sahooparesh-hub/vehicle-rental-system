@@ -6,6 +6,7 @@ const connectDB = require("./config/db");
 const vehicleRoutes = require("./routes/vehicleRoutes");
 const userRoutes = require("./routes/userRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
 
 const app = express();
 
@@ -31,6 +32,7 @@ connectDB();
 app.use("/api", vehicleRoutes);
 app.use("/api", userRoutes);
 app.use("/api", bookingRoutes);
+app.use("/api/feedback", feedbackRoutes);
 
 
 /* Test route */

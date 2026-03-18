@@ -1,131 +1,139 @@
-/* Industrial Specification Theme */
+/* Admin Vehicle Audit & Feedback Theme */
 :root {
-    --grass-green: #2d6a4f;
-    --light-pink: #ff4d6d;
-    --dark-bg: #0b0d0c;
-    --panel-bg: #161a1d;
-    --border-subtle: rgba(255, 255, 255, 0.1);
-    --text-main: #e9ecef;
-    --text-dim: #adb5bd;
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark: #0b0d0c;
+    --panel: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e9ecef;
 }
 
 body {
-    background-color: var(--dark-bg);
-    color: var(--text-main);
-    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    padding: 40px;
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
 }
 
-/* Main Layout Container */
 .container {
-    width: 90%;
     max-width: 900px;
-    background: var(--panel-bg);
+    margin: 0 auto;
+    background: var(--panel);
     padding: 40px;
     border-radius: 12px;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
-    display: grid;
-    grid-template-columns: 1.2fr 1fr; /* Image left, Details right */
-    gap: 40px;
-    position: relative;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
-/* Header - Spans both columns */
+/* Header Area */
 h2 {
-    grid-column: span 2;
-    font-size: 2.5rem;
-    font-weight: 800;
-    margin: 0 0 10px 0;
-    color: var(--grass-green);
-    text-transform: uppercase;
-    letter-spacing: -1px;
-    border-bottom: 2px solid var(--grass-green);
-    padding-bottom: 15px;
-}
-
-/* Vehicle Image Styling */
-#vehicleImage {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    border: 1px solid var(--border-subtle);
-    background: #000;
-    object-fit: contain;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
-}
-
-/* Data Points Styling */
-p {
-    margin: 0;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 4px solid var(--grass-green);
-    border-radius: 0 8px 8px 0;
-    font-size: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    transition: 0.3s;
-}
-
-p:hover {
-    background: rgba(45, 106, 79, 0.1);
-}
-
-/* Identifying the Attribute Labels */
-p::before {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-dim);
+    font-size: 2rem;
+    color: #fff;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--p-green);
+    padding-left: 20px;
 }
 
-#brand::before { content: "Manufacturer"; }
-#type::before { content: "Classification"; }
-#fuel::before { content: "Energy Source"; }
-#passengers::before { content: "Capacity"; }
+#vehicleImage {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
 
-/* Price Styling - The Pink Highlight */
+/* Technical Specs Grid */
+p[id] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 6px;
+    margin: 8px 0;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
 #price {
-    grid-column: span 1;
-    border-left-color: var(--light-pink);
-    background: rgba(255, 77, 109, 0.05);
-    color: var(--light-pink);
-    font-size: 1.4rem;
-    font-weight: 800;
-    font-family: 'JetBrains Mono', monospace;
-    margin-top: 10px;
+    color: var(--p-green);
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-color: var(--p-green);
 }
 
-#price::before {
-    content: "Rental Rate";
-    color: var(--light-pink);
+/* --- ADMIN FEEDBACK LOG SECTION --- */
+
+h3 {
+    margin-top: 50px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--a-pink);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
 }
 
-/* Industrial "Technical" Badge */
-.container::after {
-    content: "TECH_SPEC_V.01";
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    font-size: 0.65rem;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text-dim);
-    opacity: 0.4;
+#feedbackList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
 }
 
-/* Responsive Design */
-@media (max-width: 850px) {
-    .container {
-        grid-template-columns: 1fr;
-        padding: 30px;
-    }
-    h2 { grid-column: span 1; font-size: 1.8rem; }
+.feedback-card {
+    background: #0d1113;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+    transition: 0.2s ease;
+}
+
+.feedback-card:hover {
+    border-color: var(--a-pink); /* Highlight for admin attention */
+    background: rgba(255, 77, 109, 0.02);
+}
+
+.feedback-card b {
+    display: block;
+    color: var(--text);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.stars {
+    color: var(--p-green);
+    font-size: 1rem;
+    margin: 10px 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.feedback-card p:last-child {
+    font-size: 0.85rem;
+    color: #888;
+    line-height: 1.5;
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+
+/* Empty State */
+#feedbackList > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #444;
+    padding: 30px;
+    border: 1px dashed var(--border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #feedbackList { grid-template-columns: 1fr; }
+    .container { padding: 20px; }
 }

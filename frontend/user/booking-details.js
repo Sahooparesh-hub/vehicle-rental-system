@@ -100,8 +100,9 @@ async function endJourney() {
 
       actionButtons.innerHTML = "";
 
+      // 🔥 REDIRECT TO FEEDBACK PAGE
       setTimeout(() => {
-        window.location.href = "dashboard.html"; // 🔥 IMPORTANT
+        window.location.href = `feedback.html?id=${bookingId}`;
       }, 1500);
     }
 

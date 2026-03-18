@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback</title>
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="../user/feedback.css">
+</head>
+<body>
+
+<div class="feedback-container">
+
+  <button class="close-btn" onclick="goBack()">✖</button>
+
+  <h2>Rate Your Journey</h2>
+
+  <p>How was your vehicle experience?</p>
+
+  <!-- ⭐ STAR RATING -->
+  <div class="stars" id="starBox">
+    <span onclick="setRating(1)">★</span>
+    <span onclick="setRating(2)">★</span>
+    <span onclick="setRating(3)">★</span>
+    <span onclick="setRating(4)">★</span>
+    <span onclick="setRating(5)">★</span>
+  </div>
+
+  <!-- QUESTIONS -->
+  <textarea id="feedbackText" placeholder="Write your experience..."></textarea>
+
+  <!-- BUTTONS -->
+  <div class="btn-group">
+    <button onclick="submitFeedback()">Submit</button>
+    <button onclick="goBack()">Later</button>
+  </div>
+
+  <div id="messageBox"></div>
+
+</div>
+
+<script src="../user/feedback.js"></script>
+
+</body>
+</html>

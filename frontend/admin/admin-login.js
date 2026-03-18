@@ -1,57 +1,71 @@
 document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
 
-e.preventDefault();
+  e.preventDefault();
 
-const email = document.getElementById("email").value;
-const password = document.getElementById("password").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
 
-try {
+  const messageBox = document.getElementById("loginMessage");
 
-const res = await fetch("http://localhost:5000/api/login", {
+  // 🔹 Reset message
+  messageBox.style.display = "none";
+  messageBox.className = "message-box";
+  messageBox.innerText = "";
 
-method: "POST",
+  try {
 
-headers: {
-"Content-Type": "application/json"
-},
+    const res = await fetch("http://localhost:5000/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
 
-body: JSON.stringify({
-email: email,
-password: password
-})
+    const text = await res.text();
 
-});
+    let data;
 
-const text = await res.text();
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { message: text };
+    }
 
-let data;
+    if (res.ok) {
 
-try{
-data = JSON.parse(text);
-}catch{
-data = { message: text };
-}
+      localStorage.setItem("adminToken", data.token);
 
-if(res.ok){
+      // ✅ Show success message
+      messageBox.style.display = "block";
+      messageBox.classList.add("success");
+      messageBox.innerText = "Login successful! Redirecting...";
 
-localStorage.setItem("adminToken", data.token);
+      // 🔹 Delay redirect for UX
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1500);
 
-alert("Admin login successful");
+    } else {
 
-window.location.href = "dashboard.html";
+      // ❌ Show error message
+      messageBox.style.display = "block";
+      messageBox.classList.add("error");
+      messageBox.innerText = data.message || "Login failed";
 
-}else{
+    }
 
-alert(data.message || "Login failed");
+  } catch (error) {
 
-}
+    console.error("Login error:", error);
 
-}catch(error){
+    messageBox.style.display = "block";
+    messageBox.classList.add("error");
+    messageBox.innerText = "Server connection error";
 
-console.error("Login error:", error);
-
-alert("Server connection error");
-
-}
+  }
 
 });
