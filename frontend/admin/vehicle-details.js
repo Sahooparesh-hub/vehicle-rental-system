@@ -55,5 +55,9 @@ async function loadFeedback() {
   });
 }
 
+function goToUpdate() {
+  window.location.href = `update-vehicle.html?id=${id}`;
+}
+
 loadDetails();
 loadFeedback();

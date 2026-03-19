@@ -134,3 +134,132 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+/*header section designed*/
+/* Industrial Layout Colors */
+:root {
+    --p-green: #2d6a4f;
+    --a-pink: #ff4d6d;
+    --dark: #0b0d0c;
+    --panel: #161a1d;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e9ecef;
+}
+
+/* Header Styling */
+.main-header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--p-green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--p-green);
+}
+
+/* Current Active Page Highlight (Add class="active" to the <a> tag) */
+.nav-links a.active {
+    color: white;
+    border-bottom: 2px solid var(--p-green);
+    padding-bottom: 5px;
+}
+
+.system-time {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--a-pink);
+    font-size: 0.9rem;
+}
+
+/* Footer Styling */
+.main-footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 0.7rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: var(--p-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--p-green);
+}
+
+.footer-links a {
+    color: #555;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.footer-links a:hover {
+    color: var(--text);
+}
+
+/* Push footer to bottom if page is short */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content-wrapper {
+    flex: 1;
+}

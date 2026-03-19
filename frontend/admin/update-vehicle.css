@@ -1,0 +1,153 @@
+/* Industrial Admin Update Theme */
+:root {
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark: #0b0d0c;
+    --panel: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e9ecef;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    background: var(--panel);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--p-green);
+    margin-bottom: 30px;
+    border-left: 4px solid var(--p-green);
+    padding-left: 15px;
+}
+
+/* Form Structure */
+#vehicleForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Make wide inputs span both columns */
+#vehicleForm input[type="text"],
+#vehicleForm input[type="file"],
+#vehicleForm button {
+    grid-column: span 2;
+}
+
+/* Half-width for numbers */
+#vehicleForm input[type="number"] {
+    grid-column: span 1;
+}
+
+/* Input Styling */
+input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 8px;
+    color: white;
+    font-family: 'JetBrains Mono', monospace; /* Technical feel */
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--p-green);
+    background: rgba(45, 106, 79, 0.05);
+}
+
+/* File Input Styling */
+input[type="file"] {
+    background: transparent;
+    border: 1px dashed var(--border);
+    padding: 20px;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--p-green);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-right: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+/* Update Button */
+button {
+    background: var(--p-green);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover:not(:disabled) {
+    background: #40916c;
+    box-shadow: 0 0 20px rgba(45, 106, 79, 0.4);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #444;
+}
+
+/* Message Box Styling */
+.message-box {
+    display: none;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.message-success {
+    background: rgba(45, 106, 79, 0.2);
+    color: var(--p-green);
+    border: 1px solid var(--p-green);
+}
+
+.message-error {
+    background: rgba(255, 77, 109, 0.2);
+    color: var(--a-pink);
+    border: 1px solid var(--a-pink);
+}
+
+/* Small labels/placeholders simulated via field title (optional) */
+::placeholder {
+    color: #444;
+}

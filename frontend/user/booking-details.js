@@ -6,6 +6,7 @@ const token = localStorage.getItem("userToken");
 const detailsBox = document.getElementById("detailsBox");
 const actionButtons = document.getElementById("actionButtons");
 
+// 🔹 LOAD BOOKING DETAILS
 async function loadBookingDetails() {
   try {
 
@@ -25,32 +26,85 @@ async function loadBookingDetails() {
       <p><b>Location:</b> ${booking.location}</p>
     `;
 
-    // 🔥 CONDITION LOGIC
-    if (booking.status === "approved") {
+    // 🔥 CORRECT BUTTON FLOW
 
+    if (booking.status === "pending") {
+
+      // ❌ Before approval → ONLY cancel
+      actionButtons.innerHTML = `
+        <button class="cancel-btn" onclick="cancelBooking()">Cancel Booking</button>
+      `;
+
+    } else if (booking.status === "approved") {
+
+      // ✅ After admin approval
       actionButtons.innerHTML = `
         <button class="start-btn" onclick="startJourney()">Start Journey</button>
-        <button class="end-btn" onclick="endJourney()">End Journey</button>
+        <button class="cancel-btn" onclick="cancelBooking()">Cancel Booking</button>
       `;
+
     } else if (booking.status === "active") {
 
-  actionButtons.innerHTML = `
-    <button class="end-btn" onclick="endJourney()">End Journey</button>
-  `;
+      // ✅ After journey started
+      actionButtons.innerHTML = `
+        <button class="end-btn" onclick="endJourney()">End Journey</button>
+      `;
 
     } else {
-      actionButtons.innerHTML = ""; // hide buttons
+
+      // ❌ returned / cancelled
+      actionButtons.innerHTML = "";
     }
 
   } catch (error) {
-    console.error("Error:", error);
+    console.error("Error loading booking:", error);
   }
 }
 
 
-// Optional actions
-async function startJourney() {
+// 🔥 CANCEL BOOKING
+async function cancelBooking() {
+
+  if (!confirm("Are you sure you want to cancel this booking?")) return;
+
   try {
+
+    const res = await fetch(`http://localhost:5000/api/bookings/${bookingId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ status: "cancelled" })
+    });
+
+    if (res.ok) {
+
+      detailsBox.innerHTML = `
+        <h3 style="color:red;">Booking Cancelled</h3>
+        <p>Your booking has been cancelled successfully</p>
+      `;
+
+      actionButtons.innerHTML = "";
+
+      setTimeout(() => {
+        window.location.href = "booking.html";
+      }, 1500);
+    }
+
+  } catch (error) {
+    console.error("Cancel error:", error);
+  }
+}
+
+
+// 🔥 START JOURNEY
+async function startJourney() {
+
+  if (!confirm("Start your journey?")) return;
+
+  try {
+
     const res = await fetch(`http://localhost:5000/api/bookings/${bookingId}`, {
       method: "PUT",
       headers: {
@@ -70,18 +124,23 @@ async function startJourney() {
       actionButtons.innerHTML = "";
 
       setTimeout(() => {
-        window.location.href = "dashboard.html"; // 🔥 IMPORTANT CHANGE
+        window.location.href = "dashboard.html";
       }, 1500);
     }
 
   } catch (error) {
-    console.error(error);
+    console.error("Start journey error:", error);
   }
 }
 
 
+// 🔥 END JOURNEY
 async function endJourney() {
+
+  if (!confirm("End your journey?")) return;
+
   try {
+
     const res = await fetch(`http://localhost:5000/api/bookings/${bookingId}`, {
       method: "PUT",
       headers: {
@@ -100,15 +159,17 @@ async function endJourney() {
 
       actionButtons.innerHTML = "";
 
-      // 🔥 REDIRECT TO FEEDBACK PAGE
+      // 🔥 Redirect to feedback page
       setTimeout(() => {
         window.location.href = `feedback.html?id=${bookingId}`;
       }, 1500);
     }
 
   } catch (error) {
-    console.error(error);
+    console.error("End journey error:", error);
   }
 }
 
+
+// 🔹 INITIAL LOAD
 loadBookingDetails();

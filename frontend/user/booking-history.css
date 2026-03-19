@@ -134,3 +134,178 @@ h2 {
     color: var(--text-dim);
     font-style: italic;
 }
+
+/*header and footer design */
+/* Industrial Layout Root Variables */
+:root {
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-main: #e9ecef;
+}
+
+/* Global Reset for Header/Footer */
+body {
+    margin: 0;
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1; /* Pushes footer to bottom */
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- HEADER TERMINAL --- */
+.main-header {
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px); /* Modern glass effect */
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    color: #fff;
+}
+
+.logo span {
+    color: var(--p-green);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #fff;
+    border-color: var(--p-green);
+    background: rgba(45, 106, 79, 0.1);
+}
+
+.system-time {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--a-pink);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    background: rgba(255, 77, 109, 0.05);
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 77, 109, 0.2);
+}
+
+/* --- FOOTER STATUS BAR --- */
+.main-footer {
+    background: #080a09;
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.status-indicator {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--p-green);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px var(--p-green);
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.copyright {
+    font-size: 0.65rem;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-links a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.7rem;
+    margin-left: 20px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--a-pink);
+}
+
+/* Page Heading for Booking History */
+h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--p-green);
+    padding-left: 20px;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .header-container, .footer-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

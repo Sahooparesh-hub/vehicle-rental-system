@@ -145,9 +145,9 @@ exports.updateBooking = async (req, res) => {
     const vehicle = await Vehicle.findById(booking.vehicle);
 
     // 🔥 Smart vehicle handling
-    if (status === "rejected" || status === "returned") {
-      vehicle.status = "available";
-    }
+    if (status === "rejected" || status === "returned" || status === "cancelled") {
+  vehicle.status = "available";
+}
 
     if (status === "active") {
       vehicle.status = "reserved";

@@ -33,6 +33,7 @@ app.use("/api", vehicleRoutes);
 app.use("/api", userRoutes);
 app.use("/api", bookingRoutes);
 app.use("/api/feedback", feedbackRoutes);
+app.use("/api/users", userRoutes);
 
 
 /* Test route */

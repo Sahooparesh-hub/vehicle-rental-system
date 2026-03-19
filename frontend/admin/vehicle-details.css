@@ -137,3 +137,46 @@ h3 {
     #feedbackList { grid-template-columns: 1fr; }
     .container { padding: 20px; }
 }
+.update-btn {
+    /* Layout & Spacing */
+    display: inline-block;
+    padding: 14px 28px;
+    margin-top: 20px;
+    
+    /* Industrial Colors */
+    background-color: #2d6a4f; /* Grass Green */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    
+    /* Typography */
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    
+    /* Interaction */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 0px #1b4332; /* 3D Industrial Depth */
+}
+
+.update-btn:hover {
+    background-color: #40916c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(45, 106, 79, 0.4);
+}
+
+.update-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #1b4332; /* Pressed Effect */
+}
+
+/* Optional: Add a small icon feel via pseudo-element */
+.update-btn::before {
+    content: "\f303"; /* FontAwesome Pencil Icon */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-right: 10px;
+}

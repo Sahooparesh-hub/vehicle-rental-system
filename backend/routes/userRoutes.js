@@ -9,6 +9,9 @@ router.post("/register", userController.registerUser);
 /* Login */
 router.post("/login", userController.loginUser);
 
+/* 🔥 Get ALL users (NEW) */
+router.get("/", userController.getAllUsers);
+
 /* Get profile (must come BEFORE :id route) */
 router.get("/users/profile", userController.getProfile);
 
