@@ -12,57 +12,94 @@
 </head>
 <body>
 
-    <div class="profile-container">
-        <aside class="profile-sidebar">
-            <div class="avatar-wrapper">
-                <i class="fas fa-user-shield"></i>
-            </div>
-            <h2 id="userName">Loading...</h2>
-            <span class="status-badge">Verified Account</span>
-            
-            <div class="action-links">
-                <button onclick="editProfile()" class="edit-btn">
-                    <i class="fas fa-pen-to-square"></i> Edit Profile
-                </button>
-                <button onclick="logout()" class="logout-btn">
-                    <i class="fas fa-power-off"></i> Terminal Logout
-                </button>
-            </div>
-        </aside>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">Drive<span>Wave</span></div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="dash-btn">
+                    <i class="fas fa-th-large"></i> Command Dashboard
+                </a>
+            </nav>
+            <p id="currentDate"></p>
+        </div>
+    </header>
 
-        <main class="profile-content">
-            <div class="content-header">
-                <h3><i class="fas fa-id-card"></i> User Credentials</h3>
-                <p>System User ID: <span class="mono">UID-2026-X99</span></p>
-            </div>
-
-            <div class="info-grid">
-                <div class="info-item">
-                    <label>Primary Email</label>
-                    <div class="value" id="userEmail">Loading...</div>
+    <main class="content-wrapper">
+        <div class="profile-container">
+            <aside class="profile-sidebar">
+                <div class="avatar-wrapper">
+                    <i class="fas fa-user-shield"></i>
                 </div>
+                <h2 id="userName">Loading...</h2>
+                <span class="status-badge">Verified Account</span>
                 
-                <div class="info-item">
-                    <label>Contact Number</label>
-                    <div class="value" id="userPhone">Loading...</div>
+                <div class="action-links">
+                    <button onclick="editProfile()" class="edit-btn">
+                        <i class="fas fa-pen-to-square"></i> Edit Profile
+                    </button>
+                    <button onclick="logoutUser()" class="logout-btn">
+                        <i class="fas fa-power-off"></i> Terminal Logout
+                    </button>
                 </div>
+            </aside>
 
-                <div class="info-item">
-                    <label>Account Created</label>
-                    <div class="value">March 2026</div>
-                </div>
+            <div class="main-column">
+                <section class="profile-content">
+                    <div class="content-header">
+                        <h3><i class="fas fa-id-card"></i> User Credentials</h3>
+                        <p>System User ID: <span class="mono">UID-2026-X99</span></p>
+                    </div>
 
-                <div class="info-item">
-                    <label>Security Status</label>
-                    <div class="value green-text">2FA Active</div>
-                </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Primary Email</label>
+                            <div class="value" id="userEmail">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <label>Contact Number</label>
+                            <div class="value" id="userPhone">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <label>Account Created</label>
+                            <div class="value">March 2026</div>
+                        </div>
+                        <div class="info-item">
+                            <label>Security Status</label>
+                            <div class="value green-text">2FA Active</div>
+                        </div>
+                    </div>
+
+                    <div class="industrial-footer-note">
+                        <i class="fas fa-info-circle"></i> This account is encrypted with AES-256 Protocol.
+                    </div>
+                </section>
+
+                <section class="activity-section">
+                    <div class="content-header">
+                        <h3><i class="fas fa-stream"></i> Activity Log</h3>
+                        <p>Recent actions performed by user</p>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        </div>
+                </section>
             </div>
+        </div>
+    </main>
 
-            <div class="industrial-footer">
-                <i class="fas fa-info-circle"></i> This account is encrypted with AES-256 Protocol.
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="status-indicator">
+                <span class="dot"></span> STATUS: TERMINAL_SESSION_ACTIVE
             </div>
-        </main>
-    </div>
+            <div class="copyright">
+                &copy; 2026 DRIVEWAVE LOGISTICS. ENCRYPTION ENABLED.
+            </div>
+            <div class="footer-links">
+                <a href="support.html">Support</a>
+                <a href="terms.html">Legal</a>
+            </div>
+        </div>
+    </footer>
 
     <script src="../user/profile.js"></script>
 </body>

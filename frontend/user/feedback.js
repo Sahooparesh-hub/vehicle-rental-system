@@ -52,7 +52,7 @@ async function submitFeedback() {
       showMessage("Feedback submitted successfully");
 
       setTimeout(() => {
-        window.location.href = `booking-details.html?id=${bookingId}`;
+        window.location.href = "dashboard.html";
       }, 1500);
 
     } else {

@@ -25,6 +25,10 @@ async function loadDetails(){
     "Passengers: " + (v.passengers || "N/A");
   document.getElementById("price").innerText =
     "Price: ₹" + v.pricePerDay + "/day";
+  document.getElementById("status").innerHTML =
+  "Status: <span style='color:" +
+  (v.status === "available" ? "green" : "red") +
+  "'>" + v.status + "</span>";
 }
 
 async function loadFeedback() {

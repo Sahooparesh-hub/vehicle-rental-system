@@ -8,11 +8,22 @@ async function loadUserDetails() {
     const userRes = await fetch(`http://localhost:5000/api/users/${userId}`);
     const user = await userRes.json();
 
-    document.getElementById("userInfo").innerHTML = `
-      <p><b>Name:</b> ${user.name}</p>
-      <p><b>Email:</b> ${user.email}</p>
-      <p><b>ID:</b> ${user._id}</p>
-    `;
+    const initials = user.name
+  ?.split(" ")
+  .map(n => n[0])
+  .join("")
+  .toUpperCase();
+
+document.getElementById("userInfo").innerHTML = `
+  <div class="user-meta">
+    <div class="avatar-lg">${initials}</div>
+    <div class="user-details">
+      <span class="name">${user.name}</span>
+      <span class="email">${user.email}</span>
+      <span class="uid">${user._id}</span>
+    </div>
+  </div>
+`;
 
     const bookingRes = await fetch("http://localhost:5000/api/bookings");
     const bookings = await bookingRes.json();

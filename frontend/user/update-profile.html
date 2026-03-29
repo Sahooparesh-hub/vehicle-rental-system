@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile | DriveWave</title>
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="../user/update-profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">Drive<span>Wave</span></div>
+            <nav class="nav-links">
+                <a href="profile.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Return to Profile
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="update-wrapper">
+        <div class="update-card">
+            <div class="card-header">
+                <i class="fas fa-user-cog"></i>
+                <h2>Update Credentials</h2>
+                <p>Modify your system identity and contact parameters.</p>
+            </div>
+
+            <form id="updateForm" class="industrial-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" placeholder="Enter Full Name" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Primary Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter Email" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Contact Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" id="phone" placeholder="Enter Phone Number">
+                    </div>
+                </div>
+
+                <button type="submit" class="update-submit-btn">
+                    <span>EXECUTE UPDATE</span>
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </form>
+
+            <p id="message" class="status-msg"></p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="status-indicator">
+                <span class="dot pulse"></span> SESSION: MODIFICATION_MODE
+            </div>
+            <div class="copyright">&copy; 2026 DRIVEWAVE SECURE TERMINAL</div>
+        </div>
+    </footer>
+
+    <script src="../user/update-profile.js"></script>
+</body>
+</html>

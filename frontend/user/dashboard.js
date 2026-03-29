@@ -1,11 +1,29 @@
 // Example dynamic data
 
+const username = localStorage.getItem("username") || "User";
+
 document.getElementById("username").innerText =
-localStorage.getItem("username") || "User";
+  `Welcome back, ${username.split(" ")[0]}`;
+let loyaltyPoints = parseInt(localStorage.getItem("loyaltyPoints")) || 0;
+
+// Track processed bookings
+let processedBookings = JSON.parse(localStorage.getItem("processedBookings")) || [];
+
+// 🔥 Dynamic Date
+const today = new Date();
+
+const options = {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+};
+
+document.querySelector(".welcome-text p").innerText =
+  today.toLocaleDateString("en-IN", options);
 
 document.getElementById("totalBookings").innerText = 12;
 document.getElementById("activeRentals").innerText = 1;
-document.getElementById("loyaltyPoints").innerText = 450;
 
 const token = localStorage.getItem("userToken");
 
@@ -25,17 +43,20 @@ async function loadDashboard() {
 
     const bookings = await res.json();
 
-    // 🔹 Stats
-    totalBookingsEl.textContent = bookings.length;
+totalBookingsEl.textContent = bookings.length;
 
-    const activeBookings = bookings.filter(b => 
-      b.status === "approved" || b.status === "active"
-    );
+const activeBookings = bookings.filter(b => 
+  b.status === "approved" || b.status === "active"
+);
 
-    activeRentalsEl.textContent = activeBookings.length;
+activeRentalsEl.textContent = activeBookings.length;
 
-    // 🔹 Render active rental card
-    renderActiveCard(activeBookings);
+renderActiveCard(activeBookings);
+
+// 🔥 ADD THIS
+updateLoyaltyPoints(bookings);
+
+loadActivity(bookings);
 
   } catch (error) {
     console.error("Dashboard error:", error);
@@ -103,5 +124,93 @@ function renderActiveCard(bookings) {
     `;
   }).join("");
 }
+
+function loadActivity(bookings) {
+
+  const box = document.getElementById("activityBox");
+
+  if (!box) return;
+
+  if (bookings.length === 0) {
+    box.innerHTML = "<p>No activity found</p>";
+    return;
+  }
+
+  let logs = [];
+
+  bookings.forEach(b => {
+
+    if (b.status === "pending") {
+      logs.push(`Requested booking for ${b.vehicle?.name}`);
+    }
+
+    if (b.status === "approved") {
+      logs.push(`Booking approved for ${b.vehicle?.name}`);
+    }
+
+    if (b.status === "active") {
+      logs.push(`Started trip with ${b.vehicle?.name}`);
+    }
+
+    if (b.status === "returned") {
+      logs.push(`Completed trip with ${b.vehicle?.name}`);
+    }
+
+    if (b.status === "cancelled") {
+      logs.push(`Cancelled booking for ${b.vehicle?.name}`);
+    }
+
+  });
+
+  box.innerHTML = logs.slice(-5).reverse().map(log => `
+    <div class="activity-item">${log}</div>
+  `).join("");
+}
+
+function updateLoyaltyPoints(bookings) {
+
+  bookings.forEach(b => {
+
+    // ❌ Skip if already processed
+    if (processedBookings.includes(b._id)) return;
+
+    if (b.status === "returned") {
+      loyaltyPoints += 10;
+      processedBookings.push(b._id);
+    }
+
+    if (b.status === "cancelled") {
+      loyaltyPoints -= 4;
+      processedBookings.push(b._id);
+    }
+
+  });
+
+  // Save updates
+  localStorage.setItem("loyaltyPoints", loyaltyPoints);
+  localStorage.setItem("processedBookings", JSON.stringify(processedBookings));
+
+  // Update UI
+  document.getElementById("loyaltyPoints").innerText = loyaltyPoints;
+}
+
+function updatePointsStyle() {
+
+  const card = document.querySelector(".stat-card.pink");
+
+  if (loyaltyPoints >= 100) {
+    card.style.background = "#2d6a4f"; // green
+  }
+
+  else if (loyaltyPoints < 0) {
+    card.style.background = "#ff4d6d"; // red
+  }
+
+  else {
+    card.style.background = "#ff7aa2"; // default pink
+  }
+}
+
+updatePointsStyle();
 
 loadDashboard();

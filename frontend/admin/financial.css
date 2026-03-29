@@ -1,0 +1,299 @@
+/* --- Industrial Design Tokens --- */
+:root {
+  --green-deep: #1b3d1c;
+  --green-main: #3a8b3c;
+  --green-light: #4caf50;
+  --green-pale: #e8f5e9;
+  --yellow-main: #f4c430;
+  --yellow-bright: #ffda44;
+  --text-dark: #1a2e1a;
+  --text-mid: #3d5c3d;
+  --surface: #ffffff;
+  --shadow-md: 0 8px 30px rgba(45, 106, 46, 0.1);
+  --header-height: 70px;
+}
+
+/* --- Base Layout --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f7f4;
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+  height: var(--header-height);
+  background: var(--green-deep);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  border-bottom: 4px solid var(--yellow-main);
+}
+
+.header-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-container h2 {
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.header-container h2 span {
+  color: var(--yellow-main);
+}
+
+.dashboard-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dashboard-btn:hover {
+  background: var(--yellow-main);
+  color: var(--green-deep);
+  border-color: var(--yellow-main);
+}
+
+/* --- Main Content --- */
+.financial-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 40px auto;
+  flex: 1;
+}
+
+/* --- Revenue Metric Cards --- */
+.top-cards {
+  margin-bottom: 30px;
+}
+
+.revenue-card {
+  background: var(--green-deep);
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  display: inline-block;
+  min-width: 350px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.revenue-card::after {
+  content: "FINANCE_CORE";
+  position: absolute;
+  right: -10px;
+  bottom: 10px;
+  font-size: 4rem;
+  font-weight: 900;
+  opacity: 0.05;
+  color: white;
+}
+
+.revenue-card h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--yellow-bright);
+  margin-bottom: 10px;
+}
+
+.revenue-card p {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* --- Standardized Cards --- */
+.card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e0e6e0;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--green-pale);
+}
+
+.card-header h3 {
+  color: var(--green-deep);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* --- Toggle Controls --- */
+.toggle-buttons {
+  background: var(--green-pale);
+  padding: 5px;
+  border-radius: 10px;
+  display: flex;
+  gap: 5px;
+}
+
+.toggle-buttons button {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--green-deep);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+  font-size: 0.8rem;
+}
+
+.toggle-buttons button:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.toggle-buttons button:focus,
+.toggle-buttons button.active {
+  background: var(--green-main);
+  color: white;
+}
+
+/* --- Chart Viewport --- */
+#financeChart {
+  max-height: 400px;
+}
+
+/* --- User Ledger List --- */
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.user-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 18px 25px;
+  background: #f9fbf9;
+  border-radius: 12px;
+  align-items: center;
+  border-left: 5px solid var(--green-pale);
+  transition: all 0.2s;
+}
+
+.user-item:hover {
+  background: var(--yellow-pale);
+  border-left-color: var(--yellow-main);
+  transform: translateX(5px);
+}
+
+.user-item span:first-child {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.user-item span:nth-child(2) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+}
+
+.user-item span:last-child {
+  text-align: right;
+  font-weight: 800;
+  color: var(--green-main);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+}
+
+/* --- Custom Scrollbar --- */
+.user-list::-webkit-scrollbar {
+  width: 6px;
+}
+.user-list::-webkit-scrollbar-track {
+  background: var(--green-pale);
+  border-radius: 10px;
+}
+.user-list::-webkit-scrollbar-thumb {
+  background: var(--green-main);
+  border-radius: 10px;
+}
+
+/* --- Footer --- */
+.main-footer {
+  background: #111;
+  color: #666;
+  padding: 30px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  margin-top: auto;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .header-container { flex-direction: column; gap: 15px; }
+  .user-item { grid-template-columns: 1fr; gap: 10px; }
+  .revenue-card { width: 100%; min-width: unset; }
+  .card-header { flex-direction: column; gap: 15px; align-items: flex-start; }
+}
+
+/* --- Smaller, Compact Graph Card --- */
+.graph-card {
+  max-width: 800px; /* Limits the horizontal stretch */
+  margin-left: 0;   /* Keeps it aligned to the left like a sidebar element */
+  padding: 20px;    /* Reduced padding for a tighter look */
+}
+
+/* --- Controlling the Canvas Size --- */
+.chart-container {
+  position: relative;
+  margin: auto;
+  height: 250px;    /* Fixed height to keep it small */
+  width: 100%;      /* Fill the 800px max-width */
+}
+
+/* Adjusting the Header for the smaller card */
+.graph-card .card-header {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+
+.graph-card .card-header h3 {
+  font-size: 0.95rem; /* Slightly smaller text for the smaller card */
+}
+
+.graph-card .toggle-buttons button {
+  padding: 5px 12px;  /* Smaller buttons to match scale */
+  font-size: 0.75rem;
+}

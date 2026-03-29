@@ -6,33 +6,74 @@ function getImageUrl(image) {
   return `http://localhost:5000/uploads/${image}`;
 }
 
-async function loadVehicles(){
+// 🔥 LOAD VEHICLES
+async function loadVehicles() {
 
-  const res = await fetch("http://localhost:5000/api/vehicles");
-  const vehicles = await res.json();
+  try {
 
-  let html="";
+    const res = await fetch("http://localhost:5000/api/vehicles");
+    const vehicles = await res.json();
 
-  vehicles.forEach(v=>{
+    let html = "";
 
-    const image = getImageUrl(v.image);
+    vehicles.forEach(v => {
 
-    html+=`
-      <div class="vehicle-card">
-        <img src="${image}" alt="${v.name}" onerror="this.src='../images/car-placeholder.png'">
-        <h3>${v.name}</h3>
-        <p>Brand: ${v.brand}</p>
-        <p>₹${v.pricePerDay}/day</p>
-        <button onclick="viewVehicle('${v._id}')">View Details</button>
-      </div>
-    `;
-  });
+      const image = getImageUrl(v.image);
+      const isAvailable = v.status === "available";
 
-  document.getElementById("vehicleList").innerHTML=html;
+      html += `
+        <div class="vehicle-card ${!isAvailable ? 'disabled' : ''}">
+
+          <img src="${image}" alt="${v.name}"
+               onerror="this.src='../images/car-placeholder.png'">
+
+          <h3>${v.name}</h3>
+          <p>Brand: ${v.brand}</p>
+          <p>₹${v.pricePerDay}/day</p>
+
+          <!-- 🔥 STATUS -->
+          <p style="color:${isAvailable ? 'green' : 'red'}; font-weight:bold;">
+            ${isAvailable ? 'Available' : 'Unavailable'}
+          </p>
+
+          <!-- 🔥 BUTTON -->
+          <button 
+            ${!isAvailable ? 'disabled' : ''}
+            onclick="viewVehicle('${v._id}')">
+            ${isAvailable ? 'View Details' : 'Unavailable'}
+          </button>
+
+        </div>
+      `;
+    });
+
+    document.getElementById("vehicleList").innerHTML = html;
+
+  } catch (err) {
+    console.error("Load vehicles error:", err);
+  }
 }
 
-function viewVehicle(id){
-  window.location.href=`vehicle-details.html?id=${id}`;
+function viewVehicle(id) {
+  window.location.href = `vehicle-details.html?id=${id}`;
 }
+
+// 🔹 DATE DISPLAY
+function displaySystemDate() {
+  const now = new Date();
+
+  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const year = now.getFullYear();
+
+  const formattedDate = `${day}-${month}-${year}`;
+
+  const dateElement = document.getElementById("liveClock");
+  if (dateElement) {
+    dateElement.innerText = formattedDate;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", displaySystemDate);
 
 loadVehicles();

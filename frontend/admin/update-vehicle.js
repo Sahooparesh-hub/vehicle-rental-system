@@ -28,6 +28,9 @@ async function loadVehicle() {
   document.getElementById("fuelType").value = v.fuelType;
   document.getElementById("passengers").value = v.passengers;
   document.getElementById("pricePerDay").value = v.pricePerDay;
+
+  // 🔥 SET STATUS
+  document.getElementById("status").value = v.status || "available";
 }
 
 // 🔥 UPDATE VEHICLE
@@ -49,7 +52,9 @@ form.addEventListener("submit", async function (e) {
   formData.append("passengers", document.getElementById("passengers").value);
   formData.append("pricePerDay", document.getElementById("pricePerDay").value);
 
-  // only send image if selected
+  // 🔥 ADD STATUS
+  formData.append("status", document.getElementById("status").value);
+
   if (imageFile) {
     formData.append("image", imageFile);
   }
@@ -75,22 +80,17 @@ form.addEventListener("submit", async function (e) {
       }, 1500);
 
     } else {
-
       const data = await res.json().catch(()=>null);
       showMessage(data?.message || "Update failed", "error");
-
     }
 
   } catch (err) {
-
     console.error(err);
     showMessage("Connection error", "error");
-
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Update Vehicle";
   }
 });
 
-// load data
 loadVehicle();

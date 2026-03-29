@@ -36,6 +36,7 @@ type:Number
 
   status: {
     type: String,
+    enum: ["available", "unavailable"],
     default: "available"
   },
 

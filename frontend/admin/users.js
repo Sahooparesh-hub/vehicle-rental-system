@@ -11,6 +11,11 @@ async function loadUsers() {
   try {
 
     const res = await fetch(API_USERS);
+
+    if (!res.ok) {
+      throw new Error("Failed to fetch users");
+    }
+
     const users = await res.json();
 
     allUsers = users;
@@ -19,7 +24,7 @@ async function loadUsers() {
     updateStats(users);
 
   } catch (err) {
-    console.error(err);
+    console.error("Users page error:", err.message);
   }
 }
 

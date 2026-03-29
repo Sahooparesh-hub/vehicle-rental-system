@@ -3,28 +3,28 @@ const Vehicle = require("../models/Vehicle");
 
 /* Create Booking */
 
-exports.createBooking = async (req,res)=>{
-try{
+exports.createBooking = async (req, res) => {
+  try {
 
-const {vehicle,pickupDate,returnDate,location} = req.body;
+    const { vehicle, pickupDate, returnDate, location } = req.body;
+    const user = req.user.id;
 
-const user = req.user.id;
-
+    // 🔥 1. Check vehicle exists
     const vehicleData = await Vehicle.findById(vehicle);
 
     if (!vehicleData) {
       return res.status(404).json({ message: "Vehicle not found" });
     }
 
+    // 🔥 2. Check availability (ADMIN CONTROLLED)
     if (vehicleData.status !== "available") {
       return res.status(400).json({ message: "Vehicle not available" });
     }
 
-    /* 3️⃣ Prevent double booking */
-
+    // 🔥 3. Prevent double booking
     const existingBooking = await Booking.findOne({
       vehicle: vehicle,
-      status: { $in: ["pending", "approved"] },
+      status: { $in: ["pending", "approved", "active"] },
       $or: [
         {
           pickupDate: { $lte: returnDate },
@@ -39,47 +39,36 @@ const user = req.user.id;
       });
     }
 
-    /* 4️⃣ Calculate rental price */
-
+    // 🔥 4. Price calculation (SAFE)
     const start = new Date(pickupDate);
     const end = new Date(returnDate);
 
-    const diffTime = end - start;
-
-    const days = diffTime / (1000 * 60 * 60 * 24);
+    let days = (end - start) / (1000 * 60 * 60 * 24);
+    days = Math.ceil(days) || 1; // ✅ minimum 1 day
 
     const totalPrice = days * vehicleData.pricePerDay;
 
-    /* 5️⃣ Create booking */
-
+    // 🔥 5. Create booking
     const booking = new Booking({
-
-user:user,
-vehicle:vehicle,
-pickupDate,
-returnDate,
-location,
-totalPrice,
-status:"pending"
-
-});
+      user,
+      vehicle,
+      pickupDate,
+      returnDate,
+      location,
+      totalPrice,
+      status: "pending"
+    });
 
     const savedBooking = await booking.save();
 
-    /* 6️⃣ Change vehicle status */
-
-    vehicleData.status = "reserved";
-    await vehicleData.save();
+    // ❌ DO NOT CHANGE VEHICLE STATUS HERE
 
     res.status(201).json(savedBooking);
 
   } catch (error) {
-
     res.status(500).json({ message: error.message });
-
   }
 };
-
 
 /* Get All Bookings */
 
@@ -142,23 +131,23 @@ exports.updateBooking = async (req, res) => {
     booking.status = status;
     await booking.save();
 
+    // 🔥 SAFE vehicle handling
     const vehicle = await Vehicle.findById(booking.vehicle);
 
-    // 🔥 Smart vehicle handling
-    if (status === "rejected" || status === "returned" || status === "cancelled") {
-  vehicle.status = "available";
-}
+    if (vehicle) {
 
-    if (status === "active") {
-      vehicle.status = "reserved";
+      if (status === "returned" || status === "cancelled") {
+        vehicle.status = "available";
+      }
+
+      await vehicle.save();
     }
-
-    await vehicle.save();
 
     res.json(booking);
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Update booking error:", error);
+    res.status(500).json({ message: "Server error" });
   }
 };
 

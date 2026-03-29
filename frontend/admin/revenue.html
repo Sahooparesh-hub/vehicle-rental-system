@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Revenue | DriveWave</title>
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="../admin/revenue.css">
+</head>
+<body>
+
+    <header class="admin-header">
+    <div class="logo">DriveWave Admin</div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-btn">Dashboard</a>
+        <a href="revenue.html" class="nav-btn active">Revenue</a>
+        <a href="#" class="nav-btn">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Revenue Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <p id="totalRevenue">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>This Month</h3>
+            <p id="monthlyRevenue">₹0</p>
+        </div>
+    </div>
+
+    <div class="graph-section">
+
+    <div class="graph-header">
+        <h2>Revenue Analytics</h2>
+
+        <div class="filters">
+            <button onclick="loadChart('daily', this)">Day</button>
+<button onclick="loadChart('monthly', this)" class="active">Month</button>
+<button onclick="loadChart('yearly', this)">Year</button>
+        </div>
+    </div>
+
+    <canvas id="revenueChart"></canvas>
+
+    </div>
+
+    <!-- Revenue Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Revenue</th>
+            </tr>
+        </thead>
+        <tbody id="revenueTable"></tbody>
+    </table>
+
+    
+
+<!-- Chart.js CDN -->
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="../admin/revenue.js"></script>
+
+<!-- ✅ FOOTER -->
+<footer class="admin-footer">
+    <p>© 2026 DriveWave. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,311 +1,194 @@
-/* Industrial Ledger Theme */
+/* --- Industrial Design Tokens --- */
 :root {
-    --grass-green: #2d6a4f;
-    --light-pink: #ff4d6d;
-    --industrial-dark: #0b0d0c;
-    --panel-bg: #161a1d;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --text-main: #e9ecef;
-    --text-dim: #adb5bd;
+  --green-deep: #2d6a2e;
+  --green-main: #3a8b3c;
+  --green-light: #4caf50;
+  --green-pale: #e8f5e9;
+  --yellow-main: #f4c430;
+  --yellow-bright: #ffda44;
+  --yellow-pale: #fff9e6;
+  --text-dark: #1a2e1a;
+  --text-mid: #3d5c3d;
+  --surface: #ffffff;
+  --bg-body: #f4f7f4;
+}
+
+/* --- Global Reset & Body --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background-color: var(--industrial-dark);
-    color: var(--text-main);
-    font-family: 'Inter', -apple-system, sans-serif;
-    margin: 0;
-    padding: 40px 5%;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.container {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-/* Header with Side-Bar Accent */
-h2 {
-    font-size: 2.2rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -1px;
-    margin-bottom: 40px;
-    border-left: 6px solid var(--grass-green);
-    padding-left: 20px;
-}
-
-/* Grid Layout for the Boxes */
-.booking-history-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
-}
-
-/* Individual Booking Box (The Module) */
-.booking-box {
-    background: var(--panel-bg);
-    border: 1px solid var(--border-subtle);
-    padding: 25px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Industrial Hover Effect */
-.booking-box:hover {
-    transform: translateY(-5px);
-    border-color: var(--grass-green);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    background: rgba(45, 106, 79, 0.03);
-}
-
-/* Left-side "Status Bar" Decoration */
-.booking-box::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 4px;
-    background: var(--grass-green);
-}
-
-/* Typography Inside Box */
-.booking-box h3 {
-    margin: 0 0 15px 0;
-    font-size: 1.25rem;
-    color: var(--text-main);
-    letter-spacing: -0.5px;
-}
-
-.booking-box p {
-    margin: 8px 0;
-    font-size: 0.9rem;
-    color: var(--text-dim);
-    display: flex;
-    justify-content: space-between;
-}
-
-/* Status Label Styling */
-.status {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 800;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 4px;
-    letter-spacing: 1px;
-}
-
-/* Dynamic Status Colors based on classes injected by JS */
-.status.pending {
-    color: var(--light-pink);
-    background: rgba(255, 77, 109, 0.1);
-    border: 1px solid var(--light-pink);
-}
-
-.status.approved {
-    color: var(--grass-green);
-    background: rgba(45, 106, 79, 0.1);
-    border: 1px solid var(--grass-green);
-}
-
-.status.rejected {
-    color: #666;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
-}
-
-/* Add a technical timestamp feel to dates */
-.booking-box p::after {
-    color: var(--text-main);
-    font-family: 'JetBrains Mono', monospace;
-}
-
-/* Empty State Styling */
-#bookingHistory > p {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 50px;
-    background: var(--panel-bg);
-    border: 1px dashed var(--border-subtle);
-    border-radius: 12px;
-    color: var(--text-dim);
-    font-style: italic;
-}
-
-/*header and footer design */
-/* Industrial Layout Root Variables */
-:root {
-    --p-green: #2d6a4f;    /* Grass Green */
-    --a-pink: #ff4d6d;     /* Vibrant Pink */
-    --dark-bg: #0b0d0c;
-    --panel-bg: #161a1d;
-    --border: rgba(255, 255, 255, 0.08);
-    --text-main: #e9ecef;
-}
-
-/* Global Reset for Header/Footer */
-body {
-    margin: 0;
-    background-color: var(--dark-bg);
-    color: var(--text-main);
-    font-family: 'Inter', sans-serif;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-.container {
-    flex: 1; /* Pushes footer to bottom */
-    padding: 40px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-/* --- HEADER TERMINAL --- */
+/* --- Header & Footer (Consistent with My Bookings) --- */
 .main-header {
-    background: var(--panel-bg);
-    border-bottom: 1px solid var(--border);
-    padding: 15px 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    backdrop-filter: blur(10px); /* Modern glass effect */
+  background: var(--green-deep);
+  color: white;
+  padding: 1rem 5%;
+  border-bottom: 4px solid var(--yellow-main);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.logo {
-    font-size: 1.4rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -1px;
-    color: #fff;
-}
-
-.logo span {
-    color: var(--p-green);
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #888;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    border: 1px solid var(--border);
-    padding: 8px 16px;
-    border-radius: 4px;
-    transition: 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: #fff;
-    border-color: var(--p-green);
-    background: rgba(45, 106, 79, 0.1);
-}
+.logo { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 800; }
+.logo span { color: var(--yellow-main); }
 
 .system-time {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--a-pink);
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    background: rgba(255, 77, 109, 0.05);
-    padding: 5px 12px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 77, 109, 0.2);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 5px 15px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: var(--yellow-bright);
+  font-size: 0.9rem;
 }
 
-/* --- FOOTER STATUS BAR --- */
+/* --- Content Layout --- */
+.container {
+  max-width: 1000px; /* Narrower for better horizontal readability */
+  margin: 40px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+h2 {
+  color: var(--green-deep);
+  margin-bottom: 30px;
+  border-left: 6px solid var(--yellow-main);
+  padding-left: 15px;
+}
+
+/* --- HORIZONTAL BOOKING CARD --- */
+.booking-history-grid {
+  display: flex;
+  flex-direction: column; /* Stack rows vertically */
+  gap: 20px;
+}
+
+.booking-card {
+  display: flex; /* Key for horizontal layout */
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.booking-card:hover {
+  transform: translateX(10px); /* Slides right slightly on hover */
+  border-color: var(--green-main);
+}
+
+/* Fixed size for the image in horizontal mode */
+.booking-card img {
+  width: 280px;
+  height: 180px;
+  object-fit: cover;
+  flex-shrink: 0; /* Prevents image from squishing */
+  border-right: 1px solid #eee;
+}
+
+.card-content {
+  padding: 20px 30px;
+  flex-grow: 1; /* Takes up remaining horizontal space */
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Splits details into two columns inside the card */
+  align-items: center;
+  gap: 15px;
+}
+
+/* Make title span across both internal columns */
+.card-content h3 {
+  grid-column: 1 / -1;
+  color: var(--green-deep);
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  margin: 0;
+}
+
+.card-content b {
+  color: var(--text-dark);
+  margin-right: 8px;
+}
+
+/* --- Status Badges --- */
+.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status.pending { background: var(--yellow-pale); color: #856404; border: 1px solid var(--yellow-main); }
+.status.approved { background: var(--green-pale); color: var(--green-deep); border: 1px solid var(--green-main); }
+.status.completed { background: #f0f0f0; color: #666; border: 1px solid #ccc; }
+
+/* --- Footer --- */
 .main-footer {
-    background: #080a09;
-    border-top: 1px solid var(--border);
-    padding: 20px 0;
-    margin-top: 60px;
+  background: #111;
+  color: #888;
+  padding: 1.5rem 5%;
+  border-top: 4px solid var(--green-main);
 }
 
 .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-}
-
-.status-indicator {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: #555;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    letter-spacing: 1px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .dot {
-    width: 8px;
-    height: 8px;
-    background: var(--p-green);
-    border-radius: 50%;
-    display: inline-block;
-    box-shadow: 0 0 10px var(--p-green);
-    animation: blink 2s infinite;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--green-light);
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: pulse 2s infinite;
 }
 
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-.copyright {
-    font-size: 0.65rem;
-    color: #444;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.footer-links a {
-    color: #666;
-    text-decoration: none;
-    font-size: 0.7rem;
-    margin-left: 20px;
-    text-transform: uppercase;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
-    color: var(--a-pink);
-}
-
-/* Page Heading for Booking History */
-h2 {
-    font-size: 2rem;
-    text-transform: uppercase;
-    letter-spacing: -1px;
-    margin-bottom: 30px;
-    border-left: 5px solid var(--p-green);
-    padding-left: 20px;
-}
-
-/* Responsive Layout */
+/* --- Responsive Layout --- */
 @media (max-width: 768px) {
-    .header-container, .footer-container {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
+  .booking-card {
+    flex-direction: column; /* Stack image on top for mobile */
+  }
+  
+  .booking-card img {
+    width: 100%;
+    height: 150px;
+  }
+  
+  .card-content {
+    grid-template-columns: 1fr; /* Single column for mobile content */
+    padding: 15px;
+  }
 }

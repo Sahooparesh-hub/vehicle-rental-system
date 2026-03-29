@@ -94,8 +94,6 @@ exports.getVehicleById = async (req, res) => {
 
 /* UPDATE VEHICLE */
 
-/* UPDATE VEHICLE */
-
 exports.updateVehicle = async (req, res) => {
 
   try {

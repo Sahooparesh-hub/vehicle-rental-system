@@ -1,0 +1,222 @@
+:root {
+    --p-green: #2d6a4f;
+    --a-pink: #ff4d6d;
+    --dark-bg: #0b0d0c;
+    --panel: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e9ecef;
+    --text-dim: #888;
+}
+
+body {
+    margin: 0;
+    background-color: var(--dark-bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Header & Footer (Industrial Sync) --- */
+.main-header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; }
+.logo span { color: var(--p-green); }
+
+.back-btn {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover { color: var(--p-green); }
+
+/* --- Update Card Section --- */
+.update-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.update-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--panel);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.card-header i {
+    font-size: 2.5rem;
+    color: var(--p-green);
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(45, 106, 79, 0.3));
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.card-header p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+/* --- Industrial Form Styling --- */
+.industrial-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--p-green);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    color: #444;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: var(--dark-bg);
+    border: 1px solid var(--border);
+    padding: 12px 15px 12px 45px;
+    border-radius: 10px;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--p-green);
+    box-shadow: 0 0 15px rgba(45, 106, 79, 0.2);
+}
+
+.input-wrapper input:focus + i {
+    color: var(--p-green);
+}
+
+/* --- Submit Button --- */
+.update-submit-btn {
+    background: var(--p-green);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.update-submit-btn:hover {
+    background: #3a8a65;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(45, 106, 79, 0.3);
+}
+
+/* --- Message Styling --- */
+.status-msg {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-height: 1.2em;
+}
+
+/* --- Main Footer --- */
+.main-footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.status-indicator {
+    font-family: 'JetBrains Mono';
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--a-pink);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.pulse {
+    animation: glow 1.5s infinite ease-in-out;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 5px var(--a-pink); }
+    50% { opacity: 0.5; box-shadow: 0 0 0px var(--a-pink); }
+}
+
+.copyright { font-size: 0.65rem; color: #444; }

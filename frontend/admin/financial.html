@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Financial Control | DriveWave</title>
+
+<link rel="stylesheet" href="../admin/financial.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-container">
+    <h2>Drive<span>Wave</span></h2>
+    <a href="dashboard.html" class="dashboard-btn">Dashboard</a>
+  </div>
+</header>
+
+<main class="financial-container">
+
+  <!-- 🔹 Total Revenue -->
+  <div class="top-cards">
+    <div class="revenue-card">
+      <h3>Total Revenue</h3>
+      <p>₹<span id="totalRevenue">0</span></p>
+    </div>
+  </div>
+
+  <!-- 🔹 Graph Section -->
+  <div class="card graph-card">
+    <div class="card-header">
+      <h3>Revenue Analytics</h3>
+
+      <div class="toggle-buttons">
+        <button onclick="setView('day')">Day</button>
+        <button onclick="setView('month')">Month</button>
+        <button onclick="setView('year')">Year</button>
+      </div>
+    </div>
+
+    <canvas id="financeChart"></canvas>
+  </div>
+
+  <!-- 🔹 Paid Users -->
+  <div class="card users-card">
+
+    <div class="card-header">
+      <h3>Paid Users</h3>
+
+      <div class="toggle-buttons">
+        <button onclick="filterUsers('day')">Day</button>
+        <button onclick="filterUsers('month')">Month</button>
+        <button onclick="filterUsers('year')">Year</button>
+      </div>
+    </div>
+
+    <div id="userList" class="user-list"></div>
+
+  </div>
+
+</main>
+
+<footer class="main-footer">
+  <p>© 2026 DriveWave Financial System</p>
+</footer>
+
+<script src="../admin/financial.js"></script>
+</body>
+</html>

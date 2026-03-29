@@ -1,0 +1,124 @@
+/* Industrial Data Terminal Theme */
+:root {
+    --p-green: #2d6a4f;    /* Grass Green */
+    --a-pink: #ff4d6d;     /* Vibrant Pink */
+    --dark-bg: #0b0d0c;
+    --panel-bg: #161a1d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-main: #e9ecef;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 900px;
+    background: var(--panel-bg);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+/* Background Technical Grid */
+.main-content::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(45, 106, 79, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 106, 79, 0.02) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+h2 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 40px;
+    border-left: 5px solid var(--p-green);
+    padding-left: 20px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Chart Canvas Container */
+#chartCanvas {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    max-height: 450px !important;
+    width: 100% !important;
+    /* Neon glow effect for the data */
+    filter: drop-shadow(0 0 10px rgba(45, 106, 79, 0.1));
+}
+
+/* Terminal Navigation Controls */
+.graph-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.graph-controls button {
+    background: var(--dark-bg);
+    color: var(--p-green);
+    border: 1px solid var(--p-green);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0px rgba(45, 106, 79, 0);
+}
+
+.graph-controls button:hover {
+    background: var(--p-green);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(45, 106, 79, 0.4);
+    transform: translateY(-3px);
+}
+
+.graph-controls button:active {
+    transform: translateY(1px);
+}
+
+/* CRT Scanline Effect */
+.main-content::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.05) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body { padding: 20px; }
+    .main-content { padding: 20px; }
+    h2 { font-size: 1.2rem; }
+}

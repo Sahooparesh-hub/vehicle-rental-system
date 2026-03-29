@@ -1,25 +1,28 @@
 const API_USERS = "http://localhost:5000/api/users";
 const API_BOOKINGS = "http://localhost:5000/api/bookings";
 
-// 🔹 Load Dashboard Data
+let currentGraph = 0;
+let chartInstance = null;
+
+// 🔹 Load Dashboard
 async function loadDashboard() {
   try {
 
-    const [usersRes, bookingsRes] = await Promise.all([
-      fetch(API_USERS),
-      fetch(API_BOOKINGS)
-    ]);
+    const usersRes = await fetch(API_USERS);
+    if (!usersRes.ok) throw new Error("Users API failed");
+
+    const bookingsRes = await fetch(API_BOOKINGS);
+    if (!bookingsRes.ok) throw new Error("Bookings API failed");
 
     const users = await usersRes.json();
     const bookings = await bookingsRes.json();
-    console.log("Bookings:", bookings);
-console.log("Users:", users);
 
     updateMetrics(bookings);
     loadActivity(users, bookings);
+    loadGraph(users, bookings);
 
   } catch (err) {
-    console.error("Dashboard error:", err);
+    console.error("Dashboard error:", err.message);
   }
 }
 
@@ -27,14 +30,8 @@ console.log("Users:", users);
 function updateMetrics(bookings) {
 
   const active = bookings.filter(b => b.status === "active").length;
-
-  const pending = bookings.filter(
-    b => b.status === "pending"
-  ).length;
-
-  const completed = bookings.filter(
-    b => b.status === "returned"
-  ).length;
+  const pending = bookings.filter(b => b.status === "pending").length;
+  const completed = bookings.filter(b => b.status === "returned").length;
 
   document.getElementById("activeVehicles").innerText = active;
   document.getElementById("pendingBookings").innerText = pending;
@@ -45,46 +42,33 @@ function updateMetrics(bookings) {
 function loadActivity(users, bookings) {
 
   const logBox = document.getElementById("activityLog");
+  if (!logBox) return;
+
   logBox.innerHTML = "";
 
   let logs = [];
 
   bookings.forEach(b => {
 
-    // 🔥 YOUR BACKEND ALREADY POPULATES USER
     const userName = b.user?.name || "User";
 
     if (b.status === "pending") {
-      logs.push({
-        type: "booking",
-        msg: `${userName} sent booking request`
-      });
+      logs.push({ type: "booking", msg: `${userName} sent booking request` });
     }
 
     if (b.status === "active") {
-      logs.push({
-        type: "booking",
-        msg: `${userName} started journey`
-      });
+      logs.push({ type: "booking", msg: `${userName} started journey` });
     }
 
     if (b.status === "returned") {
-      logs.push({
-        type: "payment",
-        msg: `${userName} completed journey`
-      });
+      logs.push({ type: "payment", msg: `${userName} completed journey` });
     }
 
     if (b.status === "cancelled") {
-  logs.push({
-    type: "warning",
-    msg: `${userName} cancelled booking`
-  });
-}
-
+      logs.push({ type: "warning", msg: `${userName} cancelled booking` });
+    }
   });
 
-  // 🔹 New users
   users.slice(-5).forEach(u => {
     logs.push({
       type: "verification",
@@ -92,9 +76,7 @@ function loadActivity(users, bookings) {
     });
   });
 
-  // 🔹 Render
   logs.slice(-10).reverse().forEach(log => {
-
     logBox.innerHTML += `
       <div class="log-entry">
         <span class="time">${new Date().toLocaleTimeString()}</span>
@@ -105,11 +87,113 @@ function loadActivity(users, bookings) {
   });
 }
 
-// 🔹 Time helper
-function getTime() {
-  const now = new Date();
-  return now.toLocaleTimeString();
+// 🔥 GRAPH MAIN
+function loadGraph(users, bookings) {
+
+  const ctx = document.getElementById("chartCanvas");
+  if (!ctx) return;
+
+  if (chartInstance) {
+    chartInstance.destroy();
+  }
+
+  const totalUsers = users.length;
+  const totalBookings = bookings.length;
+  const cancelled = bookings.filter(b => b.status === "cancelled").length;
+  const active = bookings.filter(b => b.status === "active").length;
+  const completed = bookings.filter(b => b.status === "returned").length;
+
+  // 🔁 SWITCH GRAPH
+  if (currentGraph === 0) {
+    chartInstance = createBarChart(ctx, totalUsers, totalBookings, cancelled);
+  }
+
+  else if (currentGraph === 1) {
+    chartInstance = createLineChart(ctx, bookings);
+  }
+
+  else if (currentGraph === 2) {
+    chartInstance = createPieChart(ctx, active, completed, cancelled);
+  }
 }
 
-// load dashboard
+// 📊 BAR CHART
+function createBarChart(ctx, users, bookings, cancelled) {
+  return new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["Users", "Bookings", "Cancelled"],
+      datasets: [{
+        label: "System Overview",
+        data: [users, bookings, cancelled]
+      }]
+    },
+    options: {
+      responsive: true
+    }
+  });
+}
+
+// 📈 LINE CHART
+function createLineChart(ctx, bookings) {
+
+  const dataMap = {};
+
+  bookings.forEach(b => {
+    const date = new Date(b.createdAt).toLocaleDateString();
+    dataMap[date] = (dataMap[date] || 0) + 1;
+  });
+
+  return new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: Object.keys(dataMap),
+      datasets: [{
+        label: "Bookings Trend",
+        data: Object.values(dataMap)
+      }]
+    },
+    options: {
+      responsive: true
+    }
+  });
+}
+
+// 🥧 PIE CHART
+function createPieChart(ctx, active, completed, cancelled) {
+  return new Chart(ctx, {
+    type: "pie",
+    data: {
+      labels: ["Active", "Completed", "Cancelled"],
+      datasets: [{
+        data: [active, completed, cancelled]
+      }]
+    }
+  });
+}
+
+// ⬅️➡️ CONTROLS
+function nextGraph(event) {
+  event.stopPropagation(); // ❗ prevent redirect
+  currentGraph = (currentGraph + 1) % 3;
+  loadDashboard();
+}
+
+function prevGraph(event) {
+  event.stopPropagation(); // ❗ prevent redirect
+  currentGraph = (currentGraph - 1 + 3) % 3;
+  loadDashboard();
+}
+
+// 🔹 Redirect
+function openGraphPage() {
+  window.location.href = "analytics.html";
+}
+
+// 🔥 OPEN ANALYTICS PAGE (SAFE WAY)
+document.getElementById("graphSection").addEventListener("click", function () {
+  window.location.href = "analytics.html";
+});
+
+// INIT
 loadDashboard();

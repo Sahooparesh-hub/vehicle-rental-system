@@ -3,6 +3,8 @@ const vehicleId = params.get("id");
 
 const token = localStorage.getItem("userToken");
 
+let pricePerDay = 0;
+
 // 🔹 Message UI function
 function showMessage(text, type = "success") {
   const box = document.getElementById("messageBox");
@@ -74,3 +76,43 @@ document.getElementById("bookingForm").addEventListener("submit", async function
   }
 
 });
+
+async function loadVehiclePrice() {
+  try {
+    const res = await fetch(`http://localhost:5000/api/vehicles/${vehicleId}`);
+    const vehicle = await res.json();
+
+    pricePerDay = vehicle.pricePerDay || 0;
+
+  } catch (err) {
+    console.error("Failed to load vehicle price:", err);
+  }
+}
+
+function calculateTotal() {
+
+  const start = document.getElementById("startDate").value;
+  const end = document.getElementById("endDate").value;
+
+  if (!start || !end || !pricePerDay) return;
+
+  const startDate = new Date(start);
+  const endDate = new Date(end);
+
+  const diffTime = endDate - startDate;
+  const days = diffTime / (1000 * 60 * 60 * 24);
+
+  if (days <= 0) {
+    document.getElementById("totalPrice").innerText = "0";
+    return;
+  }
+
+  const total = days * pricePerDay;
+
+  document.getElementById("totalPrice").innerText = total.toFixed(2);
+}
+
+document.getElementById("startDate").addEventListener("change", calculateTotal);
+document.getElementById("endDate").addEventListener("change", calculateTotal);
+
+loadVehiclePrice();

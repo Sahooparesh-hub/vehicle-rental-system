@@ -21,17 +21,15 @@ function showMessage(text, type = "success") {
   }, 3000);
 }
 
-function openAddVehicle(){
-  window.location.href="add-vehicle.html";
+function openAddVehicle() {
+  window.location.href = "add-vehicle.html";
 }
 
 // 🔥 DELETE FUNCTION
 async function deleteVehicle(id, event) {
-
-  event.stopPropagation(); // prevent card click
+  event.stopPropagation();
 
   try {
-
     const token = localStorage.getItem("adminToken");
 
     const res = await fetch(`${API}/${id}`, {
@@ -42,62 +40,67 @@ async function deleteVehicle(id, event) {
     });
 
     if (res.ok) {
-
       showMessage("Vehicle deleted successfully", "success");
-
-      // 🔄 remove card instantly (better UX)
       event.target.closest(".vehicle-card").remove();
-
     } else {
-
-      const data = await res.json().catch(()=>null);
+      const data = await res.json().catch(() => null);
       showMessage(data?.message || "Delete failed", "error");
-
     }
 
   } catch (err) {
-
     console.error(err);
     showMessage("Connection error", "error");
-
   }
 }
 
-async function loadVehicles(){
+// 🔥 LOAD VEHICLES
+async function loadVehicles() {
+  try {
 
-  const res = await fetch(API);
-  const vehicles = await res.json();
+    const res = await fetch(API);
+    const vehicles = await res.json();
 
-  const grid = document.getElementById("vehicleGrid");
-  grid.innerHTML="";
+    const grid = document.getElementById("vehicleGrid");
+    grid.innerHTML = "";
 
-  vehicles.forEach(v=>{
+    vehicles.forEach(v => {
 
-    const image = getImageUrl(v.image);
+      const image = getImageUrl(v.image);
+      const isAvailable = v.status === "available";
 
-    grid.innerHTML += `
-      <div class="vehicle-card" onclick="openDetails('${v._id}')">
+      grid.innerHTML += `
+        <div class="vehicle-card ${!isAvailable ? 'disabled' : ''}" onclick="openDetails('${v._id}')">
 
-        <img src="${image}" alt="${v.name}"
-             onerror="this.src='../images/car-placeholder.png'"/>
+          <img src="${image}" alt="${v.name}"
+               onerror="this.src='../images/car-placeholder.png'"/>
 
-        <h3>${v.brand}</h3>
-        <p>${v.name}</p>
-        <p>₹${v.pricePerDay}/day</p>
+          <h3>${v.brand}</h3>
+          <p>${v.name}</p>
+          <p>₹${v.pricePerDay}/day</p>
 
-        <!-- 🔥 DELETE BUTTON -->
-        <button class="delete-btn"
-          onclick="deleteVehicle('${v._id}', event)">
-          Delete
-        </button>
+          <!-- 🔥 STATUS -->
+          <p style="color:${isAvailable ? 'green' : 'red'}; font-weight:bold;">
+            ${isAvailable ? 'Available' : 'Unavailable'}
+          </p>
 
-      </div>
-    `;
-  });
+          <!-- 🔥 DELETE BUTTON -->
+          <button class="delete-btn"
+            onclick="deleteVehicle('${v._id}', event)">
+            Delete
+          </button>
+
+        </div>
+      `;
+    });
+
+  } catch (err) {
+    console.error("Load vehicles error:", err);
+    showMessage("Failed to load vehicles", "error");
+  }
 }
 
-function openDetails(id){
-  window.location.href=`vehicle-details.html?id=${id}`;
+function openDetails(id) {
+  window.location.href = `vehicle-details.html?id=${id}`;
 }
 
 loadVehicles();

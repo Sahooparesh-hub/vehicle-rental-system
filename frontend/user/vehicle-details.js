@@ -24,6 +24,23 @@ async function loadDetails(){
     "Passengers: " + (v.passengers || "N/A");
   document.getElementById("price").innerText =
     "Price: ₹" + v.pricePerDay + "/day";
+
+  // 🔥 STATUS LOGIC
+  const bookBtn = document.getElementById("bookBtn");
+  const statusBox = document.getElementById("status");
+
+  if (v.status === "unavailable") {
+
+    statusBox.innerHTML = `<span style="color:red;">Unavailable</span>`;
+
+    bookBtn.disabled = true;
+    bookBtn.innerText = "Unavailable";
+    bookBtn.style.background = "gray";
+
+  } else {
+
+    statusBox.innerHTML = `<span style="color:green;">Available</span>`;
+  }
 }
 
 document.getElementById("bookBtn").addEventListener("click", () => {

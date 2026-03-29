@@ -1,5 +1,4 @@
 const express = require("express");
-
 const router = express.Router();
 
 const upload = require("../middleware/upload");
@@ -12,30 +11,39 @@ const {
   deleteVehicle
 } = require("../controllers/vehicleController");
 
-
 /* ADD VEHICLE */
-
-router.post("/vehicles", upload.single("image"), addVehicle);
-
+router.post("/", upload.single("image"), addVehicle);
 
 /* GET ALL VEHICLES */
-
-router.get("/vehicles", getVehicles);
-
+router.get("/", getVehicles);
 
 /* GET SINGLE VEHICLE */
-
-router.get("/vehicles/:id", getVehicleById);
-
+router.get("/:id", getVehicleById);
 
 /* UPDATE VEHICLE */
+// routes/vehicleRoutes.js
 
-router.put("/vehicles/:id", upload.single("image"), updateVehicle);
+router.put("/:id/status", async (req, res) => {
+  try {
+    const { status } = req.body;
 
+    if (!["available", "unavailable"].includes(status)) {
+      return res.status(400).json({ message: "Invalid status" });
+    }
 
+    const vehicle = await Vehicle.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true }
+    );
+
+    res.json(vehicle);
+
+  } catch (err) {
+    res.status(500).json({ message: "Error updating status" });
+  }
+});
 /* DELETE VEHICLE */
-
-router.delete("/vehicles/:id", deleteVehicle);
-
+router.delete("/:id", deleteVehicle);
 
 module.exports = router;

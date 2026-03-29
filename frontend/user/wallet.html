@@ -3,97 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial Terminal | Drivewave Wallet</title>
-    
+    <title>Financial Terminal | DriveWave</title>
     <link rel="stylesheet" href="../common.css">
     <link rel="stylesheet" href="../user/wallet.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
-<header class="main-header">
-    <div class="header-container">
-        <div class="logo">Drive<span>Wave</span></div>
-        <nav class="nav-links">
-            <a href="dashboard.html">Dashboard</a>
-            <a href="vehicles.html">Vehicles</a>
-            <a href="bookings.html">Bookings</a>
-        </nav>
-        <div class="system-time" id="liveClock">14:00:24</div>
-    </div>
-</header>
-
 <body>
 
-    <div class="wallet-container">
-        <section class="balance-module">
-            <div class="balance-card">
-                <label><i class="fas fa-shield-halved"></i> Available Liquidity</label>
-                <h1 id="walletBalance">₹0.00</h1>
-                <p class="mono">STATUS: ACCOUNT_ACTIVE</p>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">Drive<span>Wave</span></div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="dash-btn"><i class="fas fa-th-large"></i> Command Dashboard</a>
+            </nav>
+            <div class="terminal-status">
+                <span class="mono">SECURE_ENCRYPTION: ON</span>
+                <div class="system-time" id="liveClock">12:00:00</div>
             </div>
+        </div>
+    </header>
 
-            <div class="wallet-actions">
-                <button class="add-funds-btn" onclick="openAddMoneyModal()">
-                    <i class="fas fa-plus-circle"></i> Recharge Terminal
-                </button>
-                <div class="secondary-actions">
-                    <button class="ghost-btn"><i class="fas fa-arrow-up-from-bracket"></i> Withdraw</button>
-                    <button class="ghost-btn"><i class="fas fa-file-invoice-dollar"></i> Tax Info</button>
+    <main class="wallet-wrapper">
+        <div class="wallet-grid">
+            
+            <aside class="wallet-sidebar">
+                <div class="balance-card">
+                    <label>Current Credits</label>
+                    <div class="amount">$<span id="totalBalance">0.00</span></div>
+                    <div class="wallet-id">ID: <span class="mono">DW-WL-8821</span></div>
                 </div>
-            </div>
-        </section>
 
-        <section class="ledger-module">
-            <div class="ledger-header">
-                <h3><i class="fas fa-list-ul"></i> Transaction Ledger</h3>
-                <div class="ledger-filter">
-                    <span>All Entries</span>
-                    <i class="fas fa-filter"></i>
-                </div>
-            </div>
-
-            <div id="transactionList" class="transaction-list">
-                <div class="transaction-item">
-                    <div class="t-info">
-                        <span class="t-icon credit"><i class="fas fa-plus"></i></span>
-                        <div>
-                            <h4>System Top-up</h4>
-                            <p>Via UPI Terminal • 14 Mar 2026</p>
+                <div class="filter-panel">
+                    <h3><i class="fas fa-filter"></i> Audit Filter</h3>
+                    <div class="input-group">
+                        <label>Vehicle Search</label>
+                        <input type="text" id="vehicleSearch" placeholder="e.g. Tesla Model 3">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>From</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="input-group">
+                            <label>To</label>
+                            <input type="date" id="endDate">
                         </div>
                     </div>
-                    <div class="t-amount positive">+ ₹5,000.00</div>
-                </div>
+<button class="primary-btn">View Transactions</button>                
+</div>
+            </aside>
 
-                <div class="transaction-item">
-                    <div class="t-info">
-                        <span class="t-icon debit"><i class="fas fa-car"></i></span>
-                        <div>
-                            <h4>Booking #SR-9920</h4>
-                            <p>Tesla Model 3 • 12 Mar 2026</p>
+            <section class="wallet-main">
+                
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <div class="header-text">
+                            <h3>Expense Analytics</h3>
+                            <p id="graphTypeLabel">Temporal Spending Trend</p>
+                        </div>
+                        <div class="graph-nav">
+                            <button class="nav-btn" onclick="prevChart()"><i class="fas fa-chevron-left"></i></button>
+                            <button class="nav-btn" onclick="nextChart()"><i class="fas fa-chevron-right"></i></button>
                         </div>
                     </div>
-                    <div class="t-amount negative">- ₹1,200.00</div>
+                    <div class="chart-viewport">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
                 </div>
+
+                <div class="history-card">
+                    <h3><i class="fas fa-list-ul"></i> Transaction Ledger</h3>
+                    <div class="ledger-header">
+                        <span>Vehicle Entity</span>
+                        <span>Duration</span>
+                        <span>Credit Out</span>
+                    </div>
+                    <div class="ledger-body" id="expenseList">
+                        </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="status-indicator">
+                <span class="dot"></span> NODE_CONNECTED: FINANCIAL_VAULT_01
             </div>
-        </section>
-    </div>
+            <div class="copyright">&copy; 2026 DRIVEWAVE LOGISTICS. ALL TRANSACTIONS FINAL.</div>
+        </div>
+    </footer>
 
     <script src="../user/wallet.js"></script>
 </body>
-<footer class="main-footer">
-    <div class="footer-container">
-        <div class="status-indicator">
-            <span class="dot"></span> SYSTEM ONLINE: SECURE_NODE_04
-        </div>
-        <div class="copyright">
-            &copy; 2026 DRIVEWAVE LOGISTICS. ALL RIGHTS RESERVED.
-        </div>
-        <div class="footer-links">
-            <a href="support.html">Support</a>
-            <a href="terms.html">Legal</a>
-        </div>
-    </div>
-</footer>
-
 </html>

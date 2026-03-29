@@ -6,52 +6,52 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
 
+  const messageBox = document.getElementById("messageBox");
+
+  // 🔹 helper function
+  function showMessage(msg, type = "success") {
+    messageBox.innerText = msg;
+    messageBox.className = type; // success / error
+  }
+
   try {
 
-    const res = await fetch("http://localhost:5000/api/register", {
-
+    const res = await fetch("http://localhost:5000/api/users/register", {
       method: "POST",
-
       headers: {
         "Content-Type": "application/json"
       },
-
       body: JSON.stringify({
-        name: name,
-        email: email,
-        password: password
+        name,
+        email,
+        password
       })
-
     });
 
-    const text = await res.text();   // read response safely
+    const text = await res.text();
 
     let data;
-
     try {
-      data = JSON.parse(text);   // try to convert to JSON
+      data = JSON.parse(text);
     } catch {
-      data = { message: text };  // if not JSON
+      data = { message: text };
     }
 
     if (res.ok) {
 
-      alert("Registration successful");
+      showMessage("Registration successful! Redirecting...", "success");
 
-      window.location.href = "login.html";
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1500);
 
     } else {
-
-      alert(data.message || "Registration failed");
-
+      showMessage(data.message || "Registration failed", "error");
     }
 
   } catch (error) {
-
     console.error("Registration error:", error);
-
-    alert("Cannot connect to server.");
-
+    showMessage("Cannot connect to server", "error");
   }
 
 });

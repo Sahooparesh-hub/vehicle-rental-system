@@ -12,6 +12,7 @@ const {
   deleteBooking
 } = require("../controllers/bookingController");
 
+
 /* Create booking */
 
 router.post("/bookings", auth, createBooking);

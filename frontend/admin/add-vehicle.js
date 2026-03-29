@@ -62,13 +62,18 @@ form.addEventListener("submit", async function (e) {
 
   showMessage("Vehicle added successfully", "success");
 
-  form.reset(); // optional clean form
+  // 🔥 Disable form completely (prevents double submit)
+  form.querySelectorAll("input, select, button").forEach(el => {
+    el.disabled = true;
+  });
 
+  // 🔥 Smooth redirect after message
   setTimeout(() => {
-    window.location.href = "manage-vehicles.html";
-  }, 2000); // little more time to see message
+    window.location.replace("manage-vehicles.html");
+    form.reset();
+  }, 2000);
 
-    } else {
+} else {
 
       const data = await res.json().catch(() => null);
 
